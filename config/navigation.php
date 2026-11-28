@@ -13,9 +13,9 @@ return [
         'icon' => 'building',
         'items' => [
             ['label' => 'Organisation information', 'icon' => 'settings', 'route' => 'organisation.edit'],
-            ['label' => 'Academic Sessions', 'icon' => 'calendar'],
-            ['label' => 'Departments', 'icon' => 'grid'],
-            ['label' => 'Courses', 'icon' => 'book'],
+            ['label' => 'Academic Sessions', 'icon' => 'calendar', 'route' => 'academic-sessions.index'],
+            ['label' => 'Departments', 'icon' => 'grid', 'route' => 'departments.index'],
+            ['label' => 'Courses', 'icon' => 'book', 'route' => 'courses.index'],
             ['label' => 'Classes', 'icon' => 'users'],
             ['label' => 'Sections', 'icon' => 'grid'],
             ['label' => 'Academic Calendar', 'icon' => 'calendar'],
@@ -56,15 +56,15 @@ return [
         'icon' => 'briefcase',
         'items' => [
             ['label' => 'Employee Management', 'icon' => 'users', 'children' => [
-                ['label' => 'Teachers'],
-                ['label' => 'Non-Teaching Staff'],
-                ['label' => 'Contract Staff'],
+                ['label' => 'Teachers', 'route' => 'employees.teachers'],
+                ['label' => 'Non-Teaching Staff', 'route' => 'employees.non-teaching'],
+                ['label' => 'Contract Staff', 'route' => 'employees.contractual'],
             ]],
             ['label' => 'HR Features', 'icon' => 'briefcase', 'children' => [
                 ['label' => 'Recruitment'],
                 ['label' => 'Joining Process'],
                 ['label' => 'Staff Documents'],
-                ['label' => 'Designation Management'],
+                ['label' => 'Designation Management', 'route' => 'designations.index'],
                 ['label' => 'Department Management'],
                 ['label' => 'Service Book'],
             ]],
@@ -87,7 +87,7 @@ return [
         'icon' => 'book',
         'items' => [
             ['label' => 'Course Management', 'icon' => 'book', 'children' => [
-                ['label' => 'Course Creation'],
+                ['label' => 'Course Creation', 'route' => 'courses.create'],
                 ['label' => 'Subject Mapping'],
                 ['label' => 'Syllabus Management'],
             ]],

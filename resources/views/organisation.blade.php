@@ -30,10 +30,11 @@
                         <x-organisation-field name="organization_type" label="Organisation type" required :value="$organisation?->getAttribute('organization_type')" hint="For example, school, training institute or company." />
                         <x-organisation-field name="website_url" label="Official website" type="url" :value="$organisation?->getAttribute('website_url')" hint="Use a complete URL starting with https:// or http://." />
                         <div class="min-w-0">
-                            <label for="organization_logo" class="mb-1 block text-sm text-gray-600">Organisation logo</label>
+                            <label id="organization-logo-label" for="organization_logo" class="mb-1 block text-sm text-gray-600">Organisation logo</label>
                             <input type="file" id="organization_logo" name="organization_logo" accept="image/jpeg,image/png,image/webp"
-                                data-validation-field class="w-full rounded border border-gray-300 p-2 text-sm focus:outline-2 focus:outline-offset-2 focus:outline-gray-500 aria-invalid:border-red-600 aria-invalid:focus:outline-red-600"
+                                data-filepond data-label-id="organization-logo-label" class="w-full rounded border border-gray-300 p-2 text-sm focus:outline-2 focus:outline-offset-2 focus:outline-gray-500 aria-invalid:border-red-600 aria-invalid:focus:outline-red-600"
                                 aria-describedby="logo-hint organization_logo-error" @error('organization_logo') aria-invalid="true" @enderror>
+                            <p data-filepond-status role="alert" class="mt-1 text-xs text-red-600" hidden></p>
                             <p id="logo-hint" class="mt-1 text-xs text-gray-500">JPG, PNG or WebP, up to 2 MB. Leave empty to keep the current logo.</p>
                             <p id="organization_logo-error" role="alert" class="mt-1 text-xs text-red-600" @unless($errors->has('organization_logo')) hidden @endunless>@error('organization_logo'){{ $message }}@enderror</p>
                             @if ($organisation?->organization_logo)

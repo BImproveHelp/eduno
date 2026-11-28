@@ -1,3 +1,15 @@
+if (document.querySelector('[data-course-table]')) {
+    import('./course-table.js');
+}
+
+if (document.querySelector('[data-employee-table]')) {
+    import('./employee-table.js');
+}
+
+if (document.querySelector('[data-filepond], [data-courses], [data-employees]')) {
+    import('./file-inputs.js');
+}
+
 document.querySelectorAll('[data-inline-validation]').forEach((form) => {
     const fields = [...form.querySelectorAll('input[required], [data-validation-field]')];
 

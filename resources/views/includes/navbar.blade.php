@@ -1,6 +1,6 @@
 @php
     $groups = config('navigation');
-    $activeGroup = request()->routeIs('organisation.*') ? 'organisation' : 'dashboard';
+    $activeGroup = request()->routeIs('employees.*', 'designations.*') ? 'staff' : (request()->routeIs('courses.create') ? 'academics' : (request()->routeIs('organisation.*', 'academic-sessions.*', 'departments.*', 'courses.index') ? 'organisation' : 'dashboard'));
     $dashboardUrl = request()->routeIs('dashboard') ? '' : route('dashboard');
 @endphp
 
@@ -25,7 +25,7 @@
         <nav id="nav-{{ $groupId }}" tabindex="-1" aria-label="{{ $group['label'] }} navigation" class="mt-2 flex flex-col gap-1" @if ($groupId !== $activeGroup) hidden @endif>
             @foreach ($group['items'] as $item)
                 @if (isset($item['children']))
-                    <details class="nav-disclosure group">
+                    <details class="nav-disclosure group" @if (collect($item['children'])->contains(fn ($child) => isset($child['route']) && request()->routeIs($child['route']))) open @endif>
                         <summary class="nav-link list-none cursor-pointer">
                             <x-icon :name="$item['icon']" />
                             <span class="min-w-0 flex-1">{{ $item['label'] }}</span>

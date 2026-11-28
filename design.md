@@ -216,6 +216,76 @@ Optional logos accept JPG, PNG, or WebP up to 2 MB. They are stored on the priva
 local disk and served through an authenticated, owner-scoped route, so no public
 storage link is required.
 
+File inputs use FilePond when the browser supports it, with native inputs as a
+fallback for normal multipart forms. FilePond integrates with Livewire temporary
+uploads; server-side validation remains authoritative.
+
+### Academic sessions
+
+The organisation navigation links to a full-width Livewire page for creating,
+editing, searching and paginating academic sessions. Each session belongs to the
+signed-in user and consists of a start year and a later end year. Overlapping
+ranges are allowed, but duplicate pairs for the same user are not. Organisation
+information must be completed first. There is no delete action.
+
+The unfiltered first page is cached as plain data for five minutes and invalidated
+when a session changes; searches and other pages are queried directly.
+
+### Departments
+
+The organisation navigation links to a full-width Livewire department screen.
+Code, name and type are required; type is Academic, Admin or Support, and an
+accessible switch controls active status. Codes are normalized to uppercase and
+must be unique per user among departments outside the bin. Deleted departments
+can be restored or permanently deleted; restoration is refused if the code has
+been reused. Search and pagination apply to both the list and the bin.
+Organisation completion is required and all records are scoped to the current
+user. Unfiltered first pages are cached as plain data for five minutes and
+invalidated on changes.
+
+### Courses
+
+Both organisation and academic navigation lead to the same course screen.
+Separate list, form and bin sections use Livewire, while DataTables requests
+filtered, sorted pages from the server with a maximum of 100 rows per request.
+The first default page is cached as plain data and invalidated on changes.
+Course codes are unique per user outside the bin; a conflicting course or a
+department in the bin prevents restoration. A department with live courses
+cannot be binned, and one with any remaining courses cannot be permanently
+deleted. Course attachments remain private and owner-scoped.
+
+Images accept JPG, PNG or WebP up to 5 MB and 5000 pixels per side, and are
+proportionally reduced to at most 1600 pixels and encoded as WebP at quality 85.
+Brochures are PDF files up to 2 MB. Replacing an attachment is optional; a
+permanently deleted course removes its files.
+
+### Employees and designations
+
+The Staff & HR employee menus open the same user-scoped employee screen filtered
+to teaching, non-teaching or contractual staff. The form groups personal,
+official, contact and photo details into sections. Category, employee code,
+first name, last name, department, designation, joining date, phone and resume
+are required. Employment type and employee status have defaults; changing the
+category moves the employee to the corresponding menu.
+Previous and Next navigate between form sections without validating; Cancel
+and the submit button appear in the final Photo & resume section.
+
+Employee and designation codes are unique per user, case-insensitively, and
+remain reserved while records are in the bin. Employees and designations can be
+restored or permanently deleted. A department or designation with live employees
+cannot be binned, and one with any remaining employees cannot be permanently
+deleted. Both must be restored before restoring a binned employee.
+
+Employee DataTables use server-side filtering and pages of at most 100 records.
+Default first pages and designation list pages are cached as plain data and
+invalidated when related records change. Photos use FilePond, accept JPG, PNG
+or WebP up to 5 MB and 5000 pixels per side, and are reduced to at most 1600
+pixels and encoded as WebP. Photos remain private and owner-scoped; replacing a
+photo is optional. Resumes use FilePond and must be PDF or DOCX files up to
+2 MB; existing resumes can be kept or replaced. Existing employees without a
+resume must upload one when next saved. Resumes are private and owner-scoped,
+and permanent employee deletion removes both attachments.
+
 ## Responsive layout
 
 - Below `md` (`48rem`), keep the group rail visible and hide the navigation

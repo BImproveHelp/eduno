@@ -21,6 +21,10 @@
     [data-dashboard] [aria-invalid='true']:focus-visible {
         outline-color: var(--color-red-600);
     }
+
+    .filepond--root[data-invalid] .filepond--panel-root {
+        outline: 1px solid var(--color-red-600);
+    }
 }
 
 @layer components {
