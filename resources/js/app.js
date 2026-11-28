@@ -1,0 +1,169 @@
+document.querySelectorAll('[data-inline-validation]').forEach((form) => {
+    const fields = [...form.querySelectorAll('input[required], [data-validation-field]')];
+
+    const validateField = (field) => {
+        const error = document.getElementById(`${field.id}-error`);
+        const label = field.labels[0].textContent.replace('*', '').trim().toLowerCase();
+        const requiredIf = field.dataset.requiredIf && form.elements.namedItem(field.dataset.requiredIf);
+        const match = field.dataset.match && form.elements.namedItem(field.dataset.match);
+        let message = '';
+
+        if (requiredIf) {
+            field.required = Boolean(requiredIf.value);
+        }
+
+        if (field.validity.valueMissing || (field.required && field.type !== 'password' && !field.value.trim())) {
+            message = `Please enter ${label}.`;
+        } else if (field.validity.typeMismatch) {
+            message = `Please enter a valid ${field.type === 'email' ? 'email address' : 'URL'}.`;
+        } else if (!field.validity.valid) {
+            message = field.validationMessage;
+        } else if (match?.value && field.value !== match.value) {
+            message = 'The password confirmation does not match.';
+        }
+
+        if (message) {
+            field.setAttribute('aria-invalid', 'true');
+        } else {
+            field.removeAttribute('aria-invalid');
+        }
+        error.textContent = message;
+        error.hidden = !message;
+
+        return !message;
+    };
+
+    form.noValidate = true;
+    form.addEventListener('submit', (event) => {
+        const results = fields.map(validateField);
+        const firstInvalid = results.indexOf(false);
+
+        if (firstInvalid !== -1) {
+            event.preventDefault();
+            fields[firstInvalid].focus();
+        }
+    });
+
+    fields.forEach((field) => {
+        field.addEventListener('input', () => {
+            if (field.hasAttribute('aria-invalid')) {
+                validateField(field);
+            }
+            fields.filter((dependent) => dependent.dataset.requiredIf === field.name || dependent.dataset.match === field.name)
+                .filter((dependent) => dependent.hasAttribute('aria-invalid'))
+                .forEach(validateField);
+        });
+    });
+});
+
+const dashboard = document.querySelector('[data-dashboard]');
+
+if (dashboard) {
+    const greetingElement = dashboard.querySelector('[data-dashboard-greeting]');
+
+    if (greetingElement) {
+        const hour = new Date().getHours();
+        let greeting = 'Good night \u{1F319}';
+
+        if (hour >= 5 && hour < 12) {
+            greeting = 'Good morning \u{2600}\u{FE0F}';
+        } else if (hour >= 12 && hour < 17) {
+            greeting = 'Good afternoon \u{1F324}\u{FE0F}';
+        } else if (hour >= 17 && hour < 21) {
+            greeting = 'Good evening \u{1F307}';
+        }
+
+        greetingElement.textContent = greeting;
+    }
+
+    const navigationToggle = dashboard.querySelector('[data-nav-toggle]');
+    const navigationOverlay = dashboard.querySelector('[data-nav-overlay]');
+    const profileMenu = dashboard.querySelector('[data-profile-menu]');
+
+    document.addEventListener('click', (event) => {
+        if (!profileMenu.contains(event.target)) {
+            profileMenu.open = false;
+        }
+    });
+
+    profileMenu.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && profileMenu.open) {
+            profileMenu.open = false;
+            profileMenu.querySelector('summary').focus();
+        }
+    });
+
+    const setNavigationOpen = (open) => {
+        dashboard.classList.toggle('navigation-open', open);
+        navigationToggle.setAttribute('aria-expanded', String(open));
+        navigationOverlay.hidden = !open;
+    };
+
+    navigationToggle.addEventListener('click', () => {
+        setNavigationOpen(!dashboard.classList.contains('navigation-open'));
+    });
+
+    navigationOverlay.addEventListener('click', () => setNavigationOpen(false));
+
+    dashboard.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && dashboard.classList.contains('navigation-open')) {
+            setNavigationOpen(false);
+            navigationToggle.focus();
+        }
+    });
+
+    dashboard.querySelectorAll('[data-nav-group]').forEach((button) => {
+        button.addEventListener('click', () => {
+            const group = button.dataset.navGroup;
+
+            dashboard.querySelectorAll('[data-nav-group]').forEach((item) => {
+                const active = item === button;
+                item.classList.toggle('is-active', active);
+                item.setAttribute('aria-pressed', String(active));
+                dashboard.querySelector(`#nav-${item.dataset.navGroup}`).hidden = !active;
+            });
+
+            dashboard.querySelector('[data-nav-title]').textContent = button.getAttribute('aria-label');
+
+            if (matchMedia('(max-width: 767px)').matches) {
+                setNavigationOpen(true);
+                const panel = dashboard.querySelector(`#nav-${group}`);
+                const focusTarget = panel.querySelector('a, summary') ?? panel;
+                focusTarget.focus();
+            }
+        });
+    });
+
+    const navigationLinks = dashboard.querySelectorAll('#dashboard-navigation a[href^="#"]');
+
+    navigationLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+            navigationLinks.forEach((item) => {
+                item.classList.remove('is-active');
+                item.removeAttribute('aria-current');
+            });
+            link.classList.add('is-active');
+            link.setAttribute('aria-current', 'location');
+            setNavigationOpen(false);
+
+            const target = dashboard.querySelector(link.getAttribute('href'));
+            if (target) {
+                target.setAttribute('tabindex', '-1');
+                target.focus({ preventScroll: true });
+            }
+        });
+    });
+
+    const moduleCards = [...dashboard.querySelectorAll('[data-module-card]')];
+    const moduleSearch = dashboard.querySelector('[data-module-search]');
+
+    moduleSearch?.addEventListener('input', (event) => {
+        const query = event.target.value.trim().toLowerCase();
+
+        moduleCards.forEach((card) => {
+            card.hidden = !card.dataset.moduleTitle.includes(query);
+        });
+
+        dashboard.querySelector('[data-module-empty]').hidden = moduleCards.some((card) => !card.hidden);
+    });
+}
