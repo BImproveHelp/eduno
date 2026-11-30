@@ -1,0 +1,1 @@
+above in top nav before the notification a search bar show with Ctrl + K shortcut to active when type related menu show and click on that will move to that page

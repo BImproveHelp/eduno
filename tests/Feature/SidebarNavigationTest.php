@@ -37,3 +37,21 @@ test('organisation pages initially show their organisation menu group', function
         ->assertSee(route('profile.edit'))
         ->assertSee(route('dashboard').'#overview', false);
 });
+
+test('quick search exposes available menu destinations and their parent labels', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)->get(route('dashboard'))->assertOk()
+        ->assertSee('aria-label="View announcements"', false)
+        ->assertSee('data-search-text="Admission Approval Student Management Student Admission"', false)
+        ->assertSee('data-search-text="Computers Inventory &amp; Asset Management Assets"', false)
+        ->assertSee('data-search-text="Update profile Account"', false)
+        ->assertDontSee('data-search-text="Salary Generation Payroll', false);
+
+    $response->assertSeeInOrder([
+        'data-search-text="Admission Approval Student Management Student Admission"',
+        'href="'.route('admissions.approvals').'"',
+        'data-search-text="Computers Inventory &amp; Asset Management Assets"',
+        'href="'.route('inventory.computers').'"',
+    ], false);
+});

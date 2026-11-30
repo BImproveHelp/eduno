@@ -96,6 +96,9 @@ back link and visible duplicate heading, retaining a screen-reader-only `h1`.
 - Selecting a group replaces the contextual navigation and updates its title.
 - Menu data lives in `config/navigation.php`; add a named `route` to an item
   when its page is implemented, with an optional dashboard `fragment`.
+- The header menu search uses the same available destinations, including their
+  group and parent labels. Ctrl+K (or Cmd+K) focuses it; unavailable items are
+  excluded.
 - Existing dashboard, organisation, and profile destinations remain linked.
 - Unimplemented destinations are disabled, show lock icons, and are identified
   as coming soon. They do not point to placeholder or non-existent routes.

@@ -103,8 +103,60 @@ if (dashboard) {
     const navigationToggle = dashboard.querySelector('[data-nav-toggle]');
     const navigationOverlay = dashboard.querySelector('[data-nav-overlay]');
     const profileMenu = dashboard.querySelector('[data-profile-menu]');
+    const quickSearch = dashboard.querySelector('[data-quick-search]');
+    const quickSearchInput = quickSearch.querySelector('[data-quick-search-input]');
+    const quickSearchResults = quickSearch.querySelector('[data-quick-search-results]');
+    const quickSearchStatus = quickSearch.querySelector('[data-quick-search-status]');
+    const quickSearchItems = [...quickSearch.querySelectorAll('[data-quick-search-item]')];
+
+    const updateQuickSearch = () => {
+        const terms = quickSearchInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let count = 0;
+
+        quickSearchItems.forEach((item) => {
+            const text = item.dataset.searchText.toLowerCase();
+            item.hidden = !terms.length || !terms.every((term) => text.includes(term));
+            if (!item.hidden) count++;
+        });
+
+        quickSearchResults.hidden = !terms.length;
+        quickSearchStatus.textContent = count ? `${count} ${count === 1 ? 'result' : 'results'}` : 'No matching menus.';
+    };
+
+    document.addEventListener('keydown', (event) => {
+        if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            quickSearchInput.focus();
+            quickSearchInput.select();
+            updateQuickSearch();
+        }
+    });
+
+    quickSearchInput.addEventListener('input', updateQuickSearch);
+    quickSearchInput.addEventListener('focus', updateQuickSearch);
+    quickSearchInput.addEventListener('keydown', (event) => {
+        const firstLink = quickSearch.querySelector('[data-quick-search-item]:not([hidden]) a');
+        if (event.key === 'ArrowDown' && firstLink && !quickSearchResults.hidden) {
+            event.preventDefault();
+            firstLink.focus();
+        } else if (event.key === 'Enter' && firstLink && !quickSearchResults.hidden) {
+            event.preventDefault();
+            firstLink.click();
+        }
+    });
+    quickSearch.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !quickSearchResults.hidden) {
+            event.preventDefault();
+            quickSearchInput.focus();
+            quickSearchResults.hidden = true;
+        }
+    });
+    quickSearch.addEventListener('focusout', (event) => {
+        if (!quickSearch.contains(event.relatedTarget)) quickSearchResults.hidden = true;
+    });
 
     document.addEventListener('click', (event) => {
+        if (!quickSearch.contains(event.target)) quickSearchResults.hidden = true;
         if (!profileMenu.contains(event.target)) {
             profileMenu.open = false;
         }
