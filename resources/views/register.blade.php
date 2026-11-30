@@ -1,5 +1,7 @@
 @extends('includes.main')
 
+@section('page-title', 'Register')
+
 @section('content')
     <div class="grid min-h-dvh place-items-center bg-white p-4 text-gray-900">
         <div class="w-full max-w-sm rounded border border-gray-300 p-6 md:max-w-2xl md:p-8">

@@ -6,7 +6,19 @@ if (document.querySelector('[data-employee-table]')) {
     import('./employee-table.js');
 }
 
-if (document.querySelector('[data-filepond], [data-courses], [data-employees]')) {
+const academicCalendar = document.querySelector('[data-academic-calendar]');
+
+if (academicCalendar) {
+    import('./academic-calendar.js')
+        .then(({ mountAcademicCalendar }) => mountAcademicCalendar(academicCalendar))
+        .catch((error) => {
+            academicCalendar.querySelector('[data-calendar-status]').textContent =
+                'The calendar could not load. Reload the page to try again.';
+            console.error('Unable to load the academic calendar.', error);
+        });
+}
+
+if (document.querySelector('[data-filepond], [data-courses], [data-employees], [data-admissions]')) {
     import('./file-inputs.js');
 }
 

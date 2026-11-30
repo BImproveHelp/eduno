@@ -1,0 +1,158 @@
+[data-academic-calendar] .lm-calendar {
+    max-width: 100%;
+}
+
+[data-academic-calendar] .lm-calendar-content {
+    padding-inline: 0;
+}
+
+[data-academic-calendar] .lm-calendar-content > div {
+    min-width: 0;
+    padding: 4px 0;
+}
+
+[data-academic-calendar] .lm-calendar[data-grid="true"] .lm-calendar-content > div {
+    min-width: 0;
+    min-height: clamp(2rem, 5vw, 3.5rem);
+    aspect-ratio: auto;
+    align-items: center;
+    justify-content: center;
+}
+
+[data-academic-calendar] .lm-calendar-icon {
+    font-size: 0;
+    width: 2rem;
+    height: 2rem;
+}
+
+[data-academic-calendar] .lm-calendar-icon::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-block-start: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+[data-academic-calendar] .lm-calendar-navigation button:first-child::before {
+    transform: rotate(225deg);
+}
+
+.academic-scheduler {
+    --lm-border-color: #d1d5db;
+    --lm-border-color-light: #e5e7eb;
+    --lm-background-color: #fff;
+    --lm-main-color-deep: #6b7280;
+}
+
+.calendar-schedule {
+    height: 36rem;
+}
+
+/* Holidays are all-day, so the holiday calendar shows date headers above the lane without hourly rows. */
+[data-calendar-mode="holidays"] [data-calendar-board] {
+    display: flex;
+    flex-direction: column;
+}
+
+[data-calendar-mode="holidays"] .calendar-schedule {
+    order: -1;
+    height: auto;
+}
+
+[data-calendar-mode="holidays"] .calendar-schedule tbody {
+    display: none;
+}
+
+[data-calendar-mode="holidays"] .calendar-all-day-column {
+    min-height: 8rem;
+    cursor: pointer;
+}
+
+[data-calendar-mode="holidays"] .calendar-all-day-column:hover {
+    background: #f9fafb;
+}
+
+.academic-scheduler .lm-schedule-item {
+    color: #111827;
+    background: #e5e7eb;
+    border-color: #d1d5db;
+}
+
+.academic-scheduler .lm-schedule-item[data-readonly="true"] {
+    background-image: none;
+}
+
+.calendar-all-day {
+    display: grid;
+    grid-template-columns: 50px repeat(var(--calendar-days, 7), minmax(0, 1fr));
+    border-bottom: 1px solid #d1d5db;
+}
+
+.calendar-all-day-label {
+    padding: 8px 2px;
+    font-size: 11px;
+    color: #4b5563;
+}
+
+.calendar-all-day-column {
+    min-height: 3rem;
+    border-left: 1px solid #e5e7eb;
+    padding: 2px;
+}
+
+.calendar-all-day-event {
+    position: relative;
+    margin-bottom: 2px;
+    padding: 6px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #f3f4f6;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    cursor: grab;
+}
+
+.calendar-event-actions {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    display: flex;
+    gap: 3px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+    padding: 2px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+}
+
+.calendar-event-actions button {
+    font-size: 11px;
+    padding: 2px;
+    cursor: pointer;
+}
+
+/* CalendarJS starts a move from an event's top 25px and a resize from its bottom 5px. */
+.lm-schedule-item .calendar-event-actions {
+    top: auto;
+    bottom: 6px;
+}
+
+.lm-schedule-item:hover .calendar-event-actions,
+.lm-schedule-item:focus-within .calendar-event-actions,
+.calendar-all-day-event:hover .calendar-event-actions,
+.calendar-all-day-event:focus-within .calendar-event-actions {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (hover: none) {
+    .calendar-event-actions {
+        position: static;
+        opacity: 1;
+        pointer-events: auto;
+    }
+}

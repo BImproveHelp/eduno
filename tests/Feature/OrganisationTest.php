@@ -35,11 +35,13 @@ test('the dashboard is locked until organisation information is saved', function
 
     $this->actingAs($user)->get(route('dashboard'))
         ->assertOk()
+        ->assertSee('<title>Eduno | Dashboard</title>', false)
         ->assertSee('Complete Registration')
         ->assertSee(route('organisation.edit'))
         ->assertDontSee('Management overview');
 
     $this->get(route('organisation.edit'))->assertOk()
+        ->assertSee('<title>Eduno | Complete registration</title>', false)
         ->assertSee('Organisation name')
         ->assertSee('aria-label="Menu groups"', false)
         ->assertSee('id="dashboard-navigation"', false)
@@ -78,7 +80,7 @@ test('saving organisation details links them to the signed-in user and unlocks t
     $this->assertDatabaseMissing('organisations', ['user_id' => $otherUser->id]);
     $this->get(route('dashboard'))->assertOk()
         ->assertSee('Management overview')
-        ->assertSee('Demo data')
+        ->assertDontSee('Demo data')
         ->assertSee('Registered students')
         ->assertSee('Student admissions')
         ->assertSee('Academic setup')

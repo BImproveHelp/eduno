@@ -16,6 +16,9 @@ over decoration.
 
 ## Visual foundations
 
+Browser tabs use `Eduno | Page name`. The shared layouts and standard error
+pages reference the neutral Eduno favicon.
+
 ### Colors
 
 Use the existing Tailwind CSS v4 utilities:
@@ -100,8 +103,10 @@ back link and visible duplicate heading, retaining a screen-reader-only `h1`.
 - Submenus are indented with a left border; their chevrons rotate when expanded.
 - Selected group buttons use `bg-gray-200`.
 - Selected links use `bg-gray-100 font-medium text-gray-900`.
-- Organisation pages initially select the organisation group. Other current
-  pages initially select Dashboard.
+- Organisation links initially select the organisation group. The Course &
+  Academic Management links for courses, sessions, semesters, batches, and
+  sections select the academic group. Employee and designation pages select
+  Staff & HR Management.
 - Mobile group selection focuses an available link or submenu summary. Groups
   containing only unavailable items focus their navigation panel.
 
@@ -117,16 +122,25 @@ Keep content blocks straightforward:
   admissions in bordered cards.
 - Management cards for student admissions, academic setup, staff and HR,
   payroll, fee setup, and inventory, using labeled values and short summaries.
-- A horizontally scrollable timetable showing class, faculty, time, and room.
-- Pending work and notices for admission approvals, payroll, assets, and
-  timetable conflicts.
-- A fee collection report with target, collected amount, outstanding dues,
-  and a thin gray progress bar, plus an academic calendar event list.
+- Pending work for admission approvals, student registration and due enquiry
+  follow-ups, plus an academic calendar event list.
+- Timetable, payroll, fee collection and fee report panels clearly state that
+  those features are not available yet instead of showing invented figures.
 
 Module search filters the management cards by title, category, or summary.
-Show the empty-state message when nothing matches. Dashboard figures are
-illustrative, explicitly labeled **Demo data**, and not connected to live
-management records. Existing organisation completion gating still applies.
+Show the empty-state message when nothing matches. Dashboard counts and events
+come from the signed-in owner's records. Students, employees, courses and
+applications in the bin are excluded; received applications exclude drafts.
+Pending approvals include submitted and under-review applications, and pending
+registrations include approved applications. The calendar lists up to five
+ongoing or upcoming events and holidays. Inventory shows item types and
+assignment records, not quantities in incompatible units; if its migration is
+pending, show that explicitly.
+
+The overview uses the default cache for five minutes with tenant- and
+date-specific keys containing only plain data. Changes to the relevant models
+invalidate the owner's cache version after commit. Organisation completion
+gating still applies.
 
 ## Authentication pages
 
@@ -216,9 +230,57 @@ Optional logos accept JPG, PNG, or WebP up to 2 MB. They are stored on the priva
 local disk and served through an authenticated, owner-scoped route, so no public
 storage link is required.
 
+## Academic setup and curriculum
+
+Academic calendar entries and holidays use inclusive start/end dates and may be
+associated with an academic session. Accreditation, subject catalog, course
+subject mappings, syllabi, outcomes, units, lessons, and learning materials are
+owned by the signed-in user. Course and curriculum parent records must also
+belong to that user. Keep parent deletion blocked while dependent curriculum
+records exist.
+
+Academic Calendar uses CalendarJS CE with a mini-calendar and an hourly
+Day/Week/Weekdays schedule in the neutral theme. Create and Edit open a native
+dialog with inline validation. Existing date-only events and holidays remain
+all-day; new events may have start/end times. All-day entries appear in a
+separate date-aligned row. Event Edit/Delete controls appear on hover or keyboard
+focus (always visible on touch). Drag changes are confirmed by the owner-scoped
+server action before refreshing the calendar. Moving a multi-day entry retains
+its duration; use Edit to resize its range. Load calendar assets only on this page.
+
+Use the shared neutral form and table styles, accessible inline validation,
+search, pagination, and Laravel's default cache for unfiltered first-page lists.
+Syllabus, unit, and lesson content currently use plain-text fields; render that
+content escaped. Quill is not yet a project dependency, so do not treat these
+fields as rich HTML or render user content unescaped. When Quill is provisioned,
+sanitize allowed formatting and links server-side before rendering.
+
+Learning-material uploads are limited to 10 MB, stored on the private local
+disk, and downloaded only through an authenticated route that resolves the
+record through the current user's relationship. External material links must
+be validated as HTTP(S) URLs and rendered with `rel="noopener noreferrer"`
+when opened in a new tab.
+
 File inputs use FilePond when the browser supports it, with native inputs as a
 fallback for normal multipart forms. FilePond integrates with Livewire temporary
 uploads; server-side validation remains authoritative.
+
+### Timetable rooms
+
+The Room Allocation menu currently provides classroom and lab setup, including
+code, name, optional capacity and an active switch. Rooms are owner-scoped and
+the unfiltered first page uses the default Laravel cache. Weekly allocations
+and the other timetable workflows are not implemented yet.
+
+### Inventory and assets
+
+The four asset menus share a tenant-scoped item catalog. Purchase and stock
+entry add whole-unit quantities; consumption subtracts them. The stock balance
+comes from saved transactions, and edits and deletions change that balance.
+Require explicit confirmation when a change leaves stock negative. Asset
+tracking assigns quantities to departments or employees without reducing stock;
+warn before assignments exceed stock. Inactive items cannot be newly used.
+The Stock Entry page links to a catalog for other inventory items.
 
 ### Academic sessions
 
@@ -258,6 +320,21 @@ Images accept JPG, PNG or WebP up to 5 MB and 5000 pixels per side, and are
 proportionally reduced to at most 1600 pixels and encoded as WebP at quality 85.
 Brochures are PDF files up to 2 MB. Replacing an attachment is optional; a
 permanently deleted course removes its files.
+
+### Class management
+
+The academic Session menu reuses the Academic Sessions screen. Classes are
+created from the organisation menu, and both Section links use the same
+screen. A course owns classes and numbered semesters; each batch references
+a class and an academic session, and each section references a batch.
+
+Lists support search and ten rows per page. The default first page uses the
+Laravel cache; parent labels are loaded from current records. Forms use inline
+validation and show only choices owned by the signed-in user. Semester numbers
+must be unique within the course and no higher than its configured total.
+Courses with classes or semesters cannot be moved to the bin. Classes with
+batches and batches with sections cannot be deleted. Deleting a class,
+semester, batch, or section is permanent and requires confirmation.
 
 ### Employees and designations
 

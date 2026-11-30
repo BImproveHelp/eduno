@@ -16,6 +16,9 @@ export default defineConfig({
         }),
         tailwindcss(),
     ]),
+    optimizeDeps: {
+        include: ['@calendarjs/ce'],
+    },
     server: {
         cors: true,
         watch: {

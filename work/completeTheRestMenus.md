@@ -1,0 +1,1 @@
+Analyse the menus which are not completed yet then find what possible relationship can do on those then check the previous completed work and menus as per that try to complete a menu and it's sub menu set.

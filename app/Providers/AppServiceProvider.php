@@ -2,6 +2,17 @@
 
 namespace App\Providers;
 
+use App\Models\AcademicCalendarEvent;
+use App\Models\AcademicClass;
+use App\Models\AcademicSection;
+use App\Models\AdmissionApplication;
+use App\Models\AdmissionEnquiry;
+use App\Models\Course;
+use App\Models\Employee;
+use App\Models\InventoryAssignment;
+use App\Models\InventoryItem;
+use App\Models\Student;
+use App\Observers\DashboardOverviewObserver;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
@@ -24,6 +35,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        foreach ([
+            AcademicCalendarEvent::class, AcademicClass::class, AcademicSection::class,
+            AdmissionApplication::class, AdmissionEnquiry::class, Course::class, Employee::class,
+            InventoryAssignment::class, InventoryItem::class, Student::class,
+        ] as $model) {
+            $model::observe(DashboardOverviewObserver::class);
+        }
     }
 
     /**

@@ -205,6 +205,9 @@ new class extends Component
             if ($department->employees()->withTrashed()->exists()) {
                 return 'Permanently delete or reassign employees in this department first.';
             }
+            if (auth()->user()->inventoryAssignments()->where('department_id', $department->id)->exists()) {
+                return 'Remove or reassign the department inventory assignments before permanent deletion.';
+            }
             $department->forceDelete();
 
             return null;

@@ -6,11 +6,14 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 
 /**
  * @property int $id
  * @property int $user_id
  * @property string $organization_name
+ * @property string|null $application_slug
+ * @property bool $accepting_applications
  * @property string|null $organization_logo
  * @property string|null $opening_time
  * @property string|null $closing_time
@@ -29,13 +32,23 @@ class Organisation extends Model
 {
     protected static function booted(): void
     {
+        static::creating(function (Organisation $organisation) {
+            $organisation->application_slug ??= self::newApplicationSlug($organisation->organization_name);
+        });
         static::saved(fn (Organisation $organisation) => Cache::forget('users:'.$organisation->user_id.':organisation:attributes'));
         static::deleted(fn (Organisation $organisation) => Cache::forget('users:'.$organisation->user_id.':organisation:attributes'));
     }
 
+    public static function newApplicationSlug(string $name): string
+    {
+        $base = Str::slug(Str::limit($name, 60, '')) ?: 'institute';
+
+        return $base.'-'.Str::lower(Str::random(6));
+    }
+
     protected function casts(): array
     {
-        return ['is_verified' => 'boolean'];
+        return ['is_verified' => 'boolean', 'accepting_applications' => 'boolean'];
     }
 
     /** @return BelongsTo<User, $this> */

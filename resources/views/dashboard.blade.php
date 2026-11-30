@@ -1,60 +1,56 @@
 @extends('includes.dashboard')
 
 @section('dashboard-content')
-    @php
-        $stats = [
-            ['label' => 'Registered students', 'value' => '1,248', 'hint' => 'Across 24 courses', 'icon' => 'users'],
-            ['label' => 'Staff members', 'value' => '86', 'hint' => 'Teaching, non-teaching and contract', 'icon' => 'briefcase'],
-            ['label' => 'Fees collected', 'value' => 'INR 8.4 lakh', 'hint' => '70% of this month\'s target', 'icon' => 'wallet'],
-            ['label' => 'Pending admissions', 'value' => '32', 'hint' => 'Applications awaiting approval', 'icon' => 'file'],
-        ];
-        $modules = [
-            [
-                'title' => 'Student admissions', 'icon' => 'users', 'category' => 'Student Management',
-                'metrics' => ['Applications received' => '148', 'Approved' => '116', 'Awaiting approval' => '32'],
-                'note' => 'Application, approval and student registration.',
-            ],
-            [
-                'title' => 'Academic setup', 'icon' => 'book', 'category' => 'Organization & Academics',
-                'metrics' => ['Courses' => '24', 'Classes' => '48', 'Sections' => '96'],
-                'note' => 'Academic session 2026-27, syllabus and curriculum.',
-            ],
-            [
-                'title' => 'Staff & HR', 'icon' => 'briefcase', 'category' => 'Employee Management',
-                'metrics' => ['Teachers' => '62', 'Non-teaching staff' => '18', 'Contract staff' => '6'],
-                'note' => 'Recruitment, joining and staff documents.',
-            ],
-            [
-                'title' => 'Payroll summary', 'icon' => 'wallet', 'category' => 'Payroll',
-                'metrics' => ['Employees on payroll' => '86', 'Salaries processed' => '74', 'Pending processing' => '12'],
-                'note' => 'Salary generation, PF, ESI, TDS and pay slips.',
-            ],
-            [
-                'title' => 'Fee setup', 'icon' => 'credit-card', 'category' => 'Fee Management',
-                'metrics' => ['Course-wise fee plans' => '24', 'Hostel fee plans' => '3', 'Installments due' => '58'],
-                'note' => 'Admission fees, hostel fees and installments.',
-            ],
-            [
-                'title' => 'Inventory & assets', 'icon' => 'box', 'category' => 'Asset Management',
-                'metrics' => ['Total assets' => '386', 'Assets tagged' => '352', 'Awaiting asset tags' => '34'],
-                'note' => 'Computers, projectors, furniture and lab equipment.',
-            ],
-        ];
-        $timetable = [
-            ['time' => '09:00 - 10:00', 'class' => 'DCA / Batch A', 'subject' => 'Computer fundamentals', 'faculty' => 'Asha Rao', 'room' => 'Room 101'],
-            ['time' => '10:15 - 11:15', 'class' => 'PGDCA / Semester 1', 'subject' => 'Database concepts', 'faculty' => 'Vikram Das', 'room' => 'Lab 02'],
-            ['time' => '11:30 - 12:30', 'class' => 'DCA / Batch B', 'subject' => 'Office applications', 'faculty' => 'Neha Patel', 'room' => 'Lab 01'],
-        ];
-    @endphp
-
     <section id="overview" class="scroll-mt-4">
         <h1 class="mb-2 text-4xl font-bold">Dashboard</h1>
         <p class="text-gray-600"><span data-dashboard-greeting>Welcome back</span>, {{ auth()->user()->name }}.</p>
         @if ($organisation)
-            <div class="mt-4 flex flex-wrap items-center gap-2 text-sm text-gray-500">
-                <span class="rounded border border-gray-300 bg-gray-100 px-2 py-1 text-xs">Demo data</span>
-                <p>Illustrative figures only. Management modules are not connected to live records yet.</p>
-            </div>
+            @php
+                $stats = [
+                    ['label' => 'Registered students', 'value' => number_format($overview['students']), 'hint' => 'Across '.number_format($overview['student_courses']).' courses; excludes the bin', 'icon' => 'users'],
+                    ['label' => 'Staff members', 'value' => number_format($overview['staff']), 'hint' => 'Teaching, non-teaching and contract; excludes the bin', 'icon' => 'briefcase'],
+                    ['label' => 'Fees collected', 'value' => 'Coming soon', 'hint' => 'Fee collection is not available yet', 'icon' => 'wallet'],
+                    ['label' => 'Pending admissions', 'value' => number_format($overview['pending_approvals']), 'hint' => 'Submitted or under review', 'icon' => 'file'],
+                ];
+                $modules = [
+                    [
+                        'title' => 'Student admissions', 'icon' => 'users', 'category' => 'Student Management',
+                        'metrics' => ['Applications received' => number_format($overview['applications_received']), 'Awaiting approval' => number_format($overview['pending_approvals']), 'Awaiting registration' => number_format($overview['pending_registration'])],
+                        'note' => 'Submitted applications, approvals and registration.', 'route' => 'admissions.applications',
+                    ],
+                    [
+                        'title' => 'Academic setup', 'icon' => 'book', 'category' => 'Organization & Academics',
+                        'metrics' => ['Courses' => number_format($overview['courses']), 'Classes' => number_format($overview['classes']), 'Sections' => number_format($overview['sections'])],
+                        'note' => 'Courses exclude those in the bin.', 'route' => 'courses.index',
+                    ],
+                    [
+                        'title' => 'Staff & HR', 'icon' => 'briefcase', 'category' => 'Employee Management',
+                        'metrics' => ['Teachers' => number_format($overview['staff_categories']['teaching']), 'Non-teaching staff' => number_format($overview['staff_categories']['non_teaching']), 'Contract staff' => number_format($overview['staff_categories']['contractual'])],
+                        'note' => 'Employee records exclude the bin.', 'route' => 'employees.teachers',
+                    ],
+                    [
+                        'title' => 'Payroll summary', 'icon' => 'wallet', 'category' => 'Payroll',
+                        'metrics' => ['Status' => 'Coming soon'], 'note' => 'Payroll processing is not available yet.', 'route' => null,
+                    ],
+                    [
+                        'title' => 'Fee setup', 'icon' => 'credit-card', 'category' => 'Fee Management',
+                        'metrics' => ['Status' => 'Coming soon'], 'note' => 'Fee collection and installments are not available yet.', 'route' => null,
+                    ],
+                    [
+                        'title' => 'Inventory & assets', 'icon' => 'box', 'category' => 'Asset Management',
+                        'metrics' => $overview['inventory'] === null
+                            ? ['Status' => 'Migration required']
+                            : ['Asset item types' => number_format($overview['inventory']['asset_types']), 'Other inventory items' => number_format($overview['inventory']['other_items']), 'Assignments' => number_format($overview['inventory']['assignments'])],
+                        'note' => $overview['inventory'] === null ? 'Run the pending inventory migration to see this data.' : 'Item types and department or employee assignments.',
+                        'route' => $overview['inventory'] === null ? null : 'inventory.tracking',
+                    ],
+                ];
+                $tasks = [
+                    ['title' => 'Admission approvals', 'note' => 'Submitted or under-review applications.', 'count' => $overview['pending_approvals'], 'route' => 'admissions.approvals'],
+                    ['title' => 'Student registrations', 'note' => 'Approved applications awaiting registration.', 'count' => $overview['pending_registration'], 'route' => 'admissions.registrations'],
+                    ['title' => 'Enquiry follow-ups', 'note' => 'Follow-ups due today or earlier.', 'count' => $overview['follow_ups_due'], 'route' => 'admissions.enquiries'],
+                ];
+            @endphp
             <div class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 @foreach ($stats as $stat)
                     <div class="rounded border border-gray-300 p-4">
@@ -100,6 +96,9 @@
                             @endforeach
                         </dl>
                         <p class="mt-auto border-t border-gray-300 pt-3 text-xs text-gray-500">{{ $module['note'] }}</p>
+                        @if ($module['route'])
+                            <a href="{{ route($module['route']) }}" class="text-sm underline underline-offset-4">Open {{ $module['title'] }}</a>
+                        @endif
                     </article>
                 @endforeach
             </div>
@@ -109,40 +108,19 @@
         <div class="grid gap-6 xl:grid-cols-2">
             <section id="schedule" class="min-w-0 scroll-mt-4 rounded border border-gray-300 p-4">
                 <h2 class="text-xl font-semibold">Today's timetable</h2>
-                <p class="mt-1 text-sm text-gray-600">Sample class and faculty allocations.</p>
-                <div class="mt-4 overflow-x-auto" role="region" aria-label="Sample timetable" tabindex="0">
-                    <table class="w-full text-left text-sm">
-                        <thead class="border-b border-gray-300 text-gray-600">
-                            <tr>
-                                <th scope="col" class="whitespace-nowrap pb-3 pr-4 font-medium">Time / Room</th>
-                                <th scope="col" class="pb-3 pr-4 font-medium">Class / Subject</th>
-                                <th scope="col" class="pb-3 font-medium">Faculty</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-300">
-                            @foreach ($timetable as $lesson)
-                                <tr>
-                                    <td class="whitespace-nowrap py-3 pr-4 align-top">{{ $lesson['time'] }}<span class="mt-1 block text-xs text-gray-500">{{ $lesson['room'] }}</span></td>
-                                    <td class="py-3 pr-4 align-top">{{ $lesson['class'] }}<span class="mt-1 block text-xs text-gray-500">{{ $lesson['subject'] }}</span></td>
-                                    <td class="py-3 align-top">{{ $lesson['faculty'] }}</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                <p class="mt-2 text-sm text-gray-600">Timetable scheduling is not available yet.</p>
             </section>
 
             <section id="announcements" class="scroll-mt-4 rounded border border-gray-300 p-4">
                 <h2 class="text-xl font-semibold">Pending work & notices</h2>
-                <p class="mt-1 text-sm text-gray-600">Sample items requiring attention across departments.</p>
                 <ul class="mt-4 divide-y divide-gray-300 text-sm">
-                    @foreach ([['title' => 'Admission approvals', 'note' => 'Review applications and student documents.', 'count' => '32'], ['title' => 'Payroll processing', 'note' => 'Generate remaining salaries and pay slips.', 'count' => '12'], ['title' => 'Asset tracking', 'note' => 'Assign tags to newly recorded assets.', 'count' => '34'], ['title' => 'Timetable conflicts', 'note' => 'Review room and faculty allocations.', 'count' => '3']] as $task)
+                    @foreach ($tasks as $task)
                         <li class="flex items-start justify-between gap-4 py-3">
                             <div>
-                                <h3 class="font-medium">{{ $task['title'] }}</h3>
+                                <h3 class="font-medium"><a href="{{ route($task['route']) }}" class="underline underline-offset-4">{{ $task['title'] }}</a></h3>
                                 <p class="mt-1 text-xs text-gray-500">{{ $task['note'] }}</p>
                             </div>
-                            <span class="rounded border border-gray-300 bg-gray-100 px-2 py-1 text-xs">{{ $task['count'] }}</span>
+                            <span class="rounded border border-gray-300 bg-gray-100 px-2 py-1 text-xs">{{ number_format($task['count']) }}</span>
                         </li>
                     @endforeach
                 </ul>
@@ -150,37 +128,35 @@
 
             <section class="rounded border border-gray-300 p-4">
                 <h2 class="text-xl font-semibold">Fee collection report</h2>
-                <p class="mt-1 text-sm text-gray-600">Sample monthly collection and outstanding dues.</p>
-                <dl class="mt-4 flex flex-col gap-3 text-sm">
-                    <div class="flex justify-between gap-4"><dt class="text-gray-600">Collection target</dt><dd>INR 12,00,000</dd></div>
-                    <div class="flex justify-between gap-4"><dt class="text-gray-600">Collected</dt><dd>INR 8,40,000</dd></div>
-                    <div class="flex justify-between gap-4"><dt class="text-gray-600">Outstanding dues</dt><dd>INR 3,60,000</dd></div>
-                </dl>
-                <div class="mt-4 flex justify-between gap-2 text-xs text-gray-500"><span>Collection progress</span><span>70%</span></div>
-                <div role="progressbar" aria-label="Sample fee collection progress" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" class="mt-2 h-1 rounded bg-gray-200">
-                    <div class="h-full w-[70%] rounded bg-gray-500"></div>
-                </div>
+                <p class="mt-2 text-sm text-gray-600">Fee collection reporting is not available yet.</p>
             </section>
 
             <section class="rounded border border-gray-300 p-4">
                 <h2 class="text-xl font-semibold">Academic calendar</h2>
-                <p class="mt-1 text-sm text-gray-600">Sample events for the current academic session.</p>
+                <p class="mt-1 text-sm text-gray-600">Ongoing and upcoming events and holidays.</p>
                 <ul class="mt-4 flex flex-col gap-4 text-sm">
-                    @foreach ([['day' => 'Monday', 'title' => 'Admission review meeting', 'note' => 'Student registrations and pending approvals'], ['day' => 'Wednesday', 'title' => 'Curriculum planning', 'note' => 'Lesson plans, syllabus and course outcomes'], ['day' => 'Friday', 'title' => 'Department review', 'note' => 'Academic calendar, holidays and accreditation']] as $event)
+                    @forelse ($overview['events'] as $event)
                         <li class="flex items-start gap-3">
                             <x-icon name="calendar" class="mt-0.5 text-gray-500" />
                             <div>
                                 <h3 class="font-medium">{{ $event['title'] }}</h3>
-                                <p class="mt-1 text-xs text-gray-500">{{ $event['day'] }} &middot; {{ $event['note'] }}</p>
+                                <p class="mt-1 text-xs text-gray-500">
+                                    {{ \Illuminate\Support\Carbon::parse($event['starts_on'])->format('d M Y') }}
+                                    @if ($event['ends_on'] !== $event['starts_on']) – {{ \Illuminate\Support\Carbon::parse($event['ends_on'])->format('d M Y') }} @endif
+                                    &middot; {{ ucfirst($event['category']) }}
+                                </p>
                             </div>
                         </li>
-                    @endforeach
+                    @empty
+                        <li class="text-gray-600">No ongoing or upcoming events.</li>
+                    @endforelse
                 </ul>
+                <a href="{{ route('academic-content.calendar') }}" class="mt-4 inline-block text-sm underline underline-offset-4">Open academic calendar</a>
             </section>
         </div>
 
         <footer id="help" class="scroll-mt-4 border-t border-gray-300 pt-4 text-sm text-gray-500">
-            Demo organisation dashboard. Use the sidebar to explore management groups; locked menu items are coming soon.
+            Figures reflect your organisation's records. Unavailable modules are marked as coming soon.
         </footer>
     @endif
 @endsection

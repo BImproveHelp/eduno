@@ -297,11 +297,20 @@ class Employees extends Component
     {
         $paths = DB::transaction(function () use ($id) {
             $employee = auth()->user()->employees()->onlyTrashed()->where('category', $this->category)->lockForUpdate()->findOrFail($id);
+            if (auth()->user()->inventoryAssignments()->where('employee_id', $employee->id)->exists()) {
+                return null;
+            }
             $paths = array_filter([$employee->photo, $employee->resume]);
             $employee->forceDelete();
 
             return $paths;
         });
+        if ($paths === null) {
+            $this->reset('notice');
+            $this->actionError = 'Remove or reassign the employee inventory assignments before permanent deletion.';
+
+            return;
+        }
         foreach ($paths as $path) {
             if (! Storage::disk('local')->delete($path)) {
                 throw new RuntimeException('The employee was deleted, but an attachment could not be removed.');

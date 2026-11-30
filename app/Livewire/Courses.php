@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Course;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -166,6 +167,11 @@ class Courses extends Component
                 }
                 if ($course) {
                     $current = $user->courses()->lockForUpdate()->findOrFail($course->id);
+                    if ($current->semesters()->where('number', '>', $data['form']['total_semesters'])->exists()) {
+                        throw ValidationException::withMessages([
+                            'form.total_semesters' => 'Remove or renumber the semesters above this total before reducing it.',
+                        ]);
+                    }
                     foreach (['course_image', 'course_brochure'] as $field) {
                         if (isset($data['form'][$field]) && $current->getAttribute($field)) {
                             $oldFiles[] = $current->getAttribute($field);
@@ -204,8 +210,21 @@ class Courses extends Component
 
     public function moveToBin(int $id): void
     {
-        auth()->user()->courses()->findOrFail($id)->delete();
-        $this->reset('actionError');
+        $this->reset('notice', 'actionError');
+        $deleted = DB::transaction(function () use ($id) {
+            $course = auth()->user()->courses()->lockForUpdate()->findOrFail($id);
+            if ($this->hasClassSetup($course)) {
+                return false;
+            }
+            $course->delete();
+
+            return true;
+        });
+        if (! $deleted) {
+            $this->actionError = 'Move or delete the classes and semesters for this course before moving it to the bin.';
+
+            return;
+        }
         $this->notice = 'Course moved to the bin.';
         $this->dispatch('course-table-refresh', bin: $this->showBin);
     }
@@ -248,9 +267,22 @@ class Courses extends Component
 
     public function permanentlyDelete(int $id): void
     {
-        $course = auth()->user()->courses()->onlyTrashed()->findOrFail($id);
-        $paths = array_filter([$course->course_image, $course->course_brochure]);
-        $course->forceDelete();
+        $this->reset('notice', 'actionError');
+        $paths = DB::transaction(function () use ($id) {
+            $course = auth()->user()->courses()->onlyTrashed()->lockForUpdate()->findOrFail($id);
+            if ($this->hasClassSetup($course)) {
+                return null;
+            }
+            $paths = array_filter([$course->course_image, $course->course_brochure]);
+            $course->forceDelete();
+
+            return $paths;
+        });
+        if ($paths === null) {
+            $this->actionError = 'Move or delete the classes and semesters for this course before permanently deleting it.';
+
+            return;
+        }
         foreach ($paths as $path) {
             if (! Storage::disk('local')->delete($path)) {
                 throw new RuntimeException('The course was deleted, but an attachment could not be removed.');
@@ -259,6 +291,11 @@ class Courses extends Component
         $this->reset('actionError');
         $this->notice = 'Course permanently deleted.';
         $this->dispatch('course-table-refresh', bin: $this->showBin);
+    }
+
+    private function hasClassSetup(Course $course): bool
+    {
+        return $course->academicClasses()->exists() || $course->semesters()->exists();
     }
 
     private function codeExists(string $code, ?int $exceptId = null): bool

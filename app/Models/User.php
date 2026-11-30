@@ -61,14 +61,141 @@ class User extends Authenticatable
         return $this->hasMany(Course::class);
     }
 
+    /** @return HasMany<AcademicClass, $this> */
+    public function academicClasses(): HasMany
+    {
+        return $this->hasMany(AcademicClass::class);
+    }
+
+    /** @return HasMany<CourseSemester, $this> */
+    public function courseSemesters(): HasMany
+    {
+        return $this->hasMany(CourseSemester::class);
+    }
+
+    /** @return HasMany<AcademicBatch, $this> */
+    public function academicBatches(): HasMany
+    {
+        return $this->hasMany(AcademicBatch::class);
+    }
+
+    /** @return HasMany<AcademicSection, $this> */
+    public function academicSections(): HasMany
+    {
+        return $this->hasMany(AcademicSection::class);
+    }
+
+    /** @return HasMany<AcademicCalendarEvent, $this> */
+    public function academicCalendarEvents(): HasMany
+    {
+        return $this->hasMany(AcademicCalendarEvent::class);
+    }
+
+    /** @return HasMany<Accreditation, $this> */
+    public function accreditations(): HasMany
+    {
+        return $this->hasMany(Accreditation::class);
+    }
+
+    /** @return HasMany<Subject, $this> */
+    public function subjects(): HasMany
+    {
+        return $this->hasMany(Subject::class);
+    }
+
+    /** @return HasMany<CourseSubject, $this> */
+    public function courseSubjects(): HasMany
+    {
+        return $this->hasMany(CourseSubject::class);
+    }
+
+    /** @return HasMany<Syllabus, $this> */
+    public function syllabi(): HasMany
+    {
+        return $this->hasMany(Syllabus::class);
+    }
+
+    /** @return HasMany<CourseOutcome, $this> */
+    public function courseOutcomes(): HasMany
+    {
+        return $this->hasMany(CourseOutcome::class);
+    }
+
+    /** @return HasMany<CurriculumUnit, $this> */
+    public function curriculumUnits(): HasMany
+    {
+        return $this->hasMany(CurriculumUnit::class);
+    }
+
+    /** @return HasMany<CurriculumLesson, $this> */
+    public function curriculumLessons(): HasMany
+    {
+        return $this->hasMany(CurriculumLesson::class);
+    }
+
+    /** @return HasMany<LearningMaterial, $this> */
+    public function learningMaterials(): HasMany
+    {
+        return $this->hasMany(LearningMaterial::class);
+    }
+
     public function designations(): HasMany
     {
         return $this->hasMany(Designation::class);
     }
 
+    /** @return HasMany<Employee, $this> */
     public function employees(): HasMany
     {
         return $this->hasMany(Employee::class);
+    }
+
+    /** @return HasMany<TimetableRoom, $this> */
+    public function timetableRooms(): HasMany
+    {
+        return $this->hasMany(TimetableRoom::class);
+    }
+
+    /** @return HasMany<InventoryItem, $this> */
+    public function inventoryItems(): HasMany
+    {
+        return $this->hasMany(InventoryItem::class);
+    }
+
+    /** @return HasMany<InventoryMovement, $this> */
+    public function inventoryMovements(): HasMany
+    {
+        return $this->hasMany(InventoryMovement::class);
+    }
+
+    /** @return HasMany<InventoryAssignment, $this> */
+    public function inventoryAssignments(): HasMany
+    {
+        return $this->hasMany(InventoryAssignment::class);
+    }
+
+    /** @return HasMany<AdmissionEnquiry, $this> */
+    public function admissionEnquiries(): HasMany
+    {
+        return $this->hasMany(AdmissionEnquiry::class);
+    }
+
+    /** @return HasMany<AdmissionApplication, $this> */
+    public function admissionApplications(): HasMany
+    {
+        return $this->hasMany(AdmissionApplication::class);
+    }
+
+    /** @return HasMany<Student, $this> */
+    public function students(): HasMany
+    {
+        return $this->hasMany(Student::class);
+    }
+
+    /** @return HasOne<StudentIdSetting, $this> */
+    public function studentIdSetting(): HasOne
+    {
+        return $this->hasOne(StudentIdSetting::class);
     }
 
     public function cachedOrganisation(): ?Organisation

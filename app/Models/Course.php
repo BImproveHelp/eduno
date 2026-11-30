@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Cache;
 
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Cache;
  * @property string $course_code
  * @property string $course_name
  * @property string $course_type
+ * @property int $total_semesters
  * @property bool $status
  * @property Department $department
  * @property string|null $course_image
@@ -58,5 +60,17 @@ class Course extends Model
     public function department(): BelongsTo
     {
         return $this->belongsTo(Department::class)->withTrashed();
+    }
+
+    /** @return HasMany<AcademicClass, $this> */
+    public function academicClasses(): HasMany
+    {
+        return $this->hasMany(AcademicClass::class);
+    }
+
+    /** @return HasMany<CourseSemester, $this> */
+    public function semesters(): HasMany
+    {
+        return $this->hasMany(CourseSemester::class);
     }
 }

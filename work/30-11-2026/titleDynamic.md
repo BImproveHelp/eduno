@@ -1,0 +1,2 @@
+# Plan
+Title showing when navigating to different pages show as per there page 'Eduno | Asset' like this or other page name, also add a favicon even make it in that way that even page error or something the laravel favicon don't show instead use favicon as per project

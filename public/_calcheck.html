@@ -1,0 +1,10 @@
+<!doctype html><html><body>
+<div data-academic-calendar><aside style="width:16rem;padding:1rem;box-sizing:border-box;border:1px solid red" class="min-w-0"><div id="m"></div></aside></div>
+<script type="module">
+const base = document.body.dataset.vite = 'http://[::1]:5173';
+const { default: calendarjs } = await import(base + '/node_modules/@calendarjs/ce/dist/index.js');
+await import(base + '/node_modules/@calendarjs/ce/dist/style.css');
+await import(base + '/resources/css/academic-calendar.css');
+calendarjs.Calendar(document.getElementById('m'), { type: 'inline', footer: false, wheel: false, value: '2026-11-30' });
+setTimeout(() => { const m = document.getElementById('m'); document.title = 'R:' + m.scrollWidth + '/' + m.clientWidth; }, 800);
+</script></body></html>

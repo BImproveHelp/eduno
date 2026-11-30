@@ -105,6 +105,19 @@ test('course bin permits code reuse but refuses a conflicting restore', function
     $this->assertDatabaseMissing('courses', ['id' => $replacement->id]);
 });
 
+test('course semesters prevent reducing the configured total or moving the course to the bin', function () {
+    $user = courseUser();
+    $course = $user->courses()->create(courseFields(courseDepartment($user)->id));
+    $user->courseSemesters()->create(['course_id' => $course->id, 'number' => 4]);
+    $this->actingAs($user);
+
+    Livewire::test(Courses::class)->call('edit', $course->id)
+        ->set('form.total_semesters', 3)->call('save')->assertHasErrors(['form.total_semesters'])
+        ->call('showList')->call('moveToBin', $course->id)->assertSee('Move or delete the classes and semesters');
+
+    $this->assertDatabaseHas('courses', ['id' => $course->id, 'total_semesters' => 4, 'deleted_at' => null]);
+});
+
 test('courses and attachments belonging to another user cannot be accessed or changed', function () {
     Storage::fake('local');
     $user = courseUser();

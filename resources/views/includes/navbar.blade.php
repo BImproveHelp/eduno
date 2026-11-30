@@ -1,6 +1,14 @@
 @php
     $groups = config('navigation');
-    $activeGroup = request()->routeIs('employees.*', 'designations.*') ? 'staff' : (request()->routeIs('courses.create') ? 'academics' : (request()->routeIs('organisation.*', 'academic-sessions.*', 'departments.*', 'courses.index') ? 'organisation' : 'dashboard'));
+    $activeGroup = match (true) {
+        request()->routeIs('employees.*', 'designations.*') => 'staff',
+        request()->routeIs('admissions.*') => 'students',
+        request()->routeIs('timetable.*') => 'timetable',
+        request()->routeIs('inventory.*') => 'inventory',
+        request()->routeIs('courses.create', 'academic-management.*', 'academic-content.subjects', 'academic-content.subject-mapping', 'academic-content.syllabi', 'academic-content.outcomes', 'academic-content.units', 'academic-content.lessons', 'academic-content.materials') => 'academics',
+        request()->routeIs('organisation.*', 'academic-sessions.*', 'departments.*', 'courses.index', 'classes.index', 'sections.index', 'academic-content.calendar', 'academic-content.holidays', 'academic-content.accreditations') => 'organisation',
+        default => 'dashboard',
+    };
     $dashboardUrl = request()->routeIs('dashboard') ? '' : route('dashboard');
 @endphp
 
