@@ -16,6 +16,7 @@ use App\Observers\DashboardOverviewObserver;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -35,6 +36,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureVite();
         foreach ([
             AcademicCalendarEvent::class, AcademicClass::class, AcademicSection::class,
             AdmissionApplication::class, AdmissionEnquiry::class, Course::class, Employee::class,
@@ -42,6 +44,34 @@ class AppServiceProvider extends ServiceProvider
         ] as $model) {
             $model::observe(DashboardOverviewObserver::class);
         }
+    }
+
+    /**
+     * Use compiled assets when a stale "hot" file points to a dev server the visitor cannot reach.
+     */
+    protected function configureVite(): void
+    {
+        $hotFile = public_path('hot');
+
+        if (! is_file($hotFile)) {
+            return;
+        }
+
+        $devServerHost = (string) parse_url(trim((string) file_get_contents($hotFile)), PHP_URL_HOST);
+
+        // A loopback dev server is only reachable from a browser on the same machine.
+        if ($this->isLoopback($devServerHost) && ! $this->isLoopback((string) request()->ip())) {
+            Vite::useHotFile(storage_path('framework/vite.hot'));
+        }
+    }
+
+    private function isLoopback(string $host): bool
+    {
+        $host = strtolower(trim($host, '[]'));
+
+        return in_array($host, ['localhost', '::1'], true)
+            || str_starts_with($host, '127.')
+            || str_starts_with($host, '::ffff:127.');
     }
 
     /**
