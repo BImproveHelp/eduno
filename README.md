@@ -99,6 +99,35 @@ Google sign-in are currently presentation templates.
    Open [http://localhost:8000](http://localhost:8000). For compiled assets
    instead of the development server, run `npm run build`.
 
+### Production deployment (including Hostinger)
+
+1. Stop any Vite development server before building. Run `npm ci` and
+   `npm run build`, then deploy the complete `public/build` directory, including
+   both manifests and all assets. A successful build removes the development-only
+   `public/hot` and `public/fonts-manifest.dev.json` files; never upload these files.
+   Use `npm run dev` again when returning to local development.
+2. On the server, set the environment values:
+
+   ```dotenv
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://educoapp.org
+   ```
+
+3. Prefer pointing the domain's document root at the project's `public` directory.
+   If shared hosting requires the project root, include both the root `.htaccess`
+   and `public/.htaccess`.
+4. For an existing deployment, delete any leftover `public/hot` and
+   `public/fonts-manifest.dev.json` on the server, even if the uploader does not
+   remove deleted repository files. Then run `php artisan optimize:clear` and
+   `php artisan config:cache` from the server's project directory. Purge any
+   hosting/CDN page cache and hard-refresh the browser.
+
+If the page appears unstyled, inspect its source. CSS and JavaScript URLs should
+point to `/build/assets/` on your domain, not `localhost`, `[::1]`, or port `5173`.
+Laravel uses `public/hot` to select the development server even when compiled
+assets exist and `APP_ENV=production`; changing `.htaccess` alone cannot fix this.
+
 ### Public landing page
 
 The home route (`/`) presents Eduno's complete management structure, using the

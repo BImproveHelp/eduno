@@ -4,6 +4,7 @@
     "type": "module",
     "scripts": {
         "build": "vp build",
+        "postbuild": "node -e \"const fs = require('node:fs'); const path = require('node:path'); for (const file of ['hot', 'fonts-manifest.dev.json']) fs.rmSync(path.join('public', file), { force: true });\"",
         "dev": "vp dev"
     },
     "dependencies": {

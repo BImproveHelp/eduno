@@ -1,4 +1,6 @@
 /.phpunit.cache
+/public/hot
+/public/fonts-manifest.dev.json
 /vendor
 .env
 .env.backup
