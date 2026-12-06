@@ -136,8 +136,8 @@
                         ['tailwindcss', 'Tailwind CSS', 'Utility-first styling'],
                         ['vite', 'Vite', 'Asset tooling with Vite+'],
                     ] as [$logo, $name, $purpose])
-                        <li class="flex flex-col items-center gap-3 rounded border border-gray-200 bg-gray-50 px-3 py-5 text-center">
-                            <x-technology-logo :name="$logo" class="text-gray-600" />
+                        <li class="group flex flex-col items-center gap-3 rounded border border-gray-200 bg-gray-50 px-3 py-5 text-center transition duration-200 ease-out hover:border-gray-300 hover:bg-white hover:shadow-md hover:shadow-gray-200/70 motion-safe:hover:-translate-y-1">
+                            <x-technology-logo :name="$logo" class="text-gray-600 transition duration-200 ease-out group-hover:text-gray-900 motion-safe:group-hover:scale-110" />
                             <div class="flex flex-col gap-1">
                                 <h3 class="text-sm font-semibold">{{ $name }}</h3>
                                 <p class="text-xs text-gray-500">{{ $purpose }}</p>
@@ -149,7 +149,7 @@
                     <h3 class="text-sm font-medium text-gray-600">UI libraries</h3>
                     <ul class="flex flex-wrap gap-2 text-xs text-gray-600">
                         @foreach (['Border Beam', 'MetalFx', 'Torph', 'React', 'FilePond', 'DataTables', 'CalendarJS'] as $library)
-                            <li class="rounded-full border border-gray-200 px-3 py-1.5">{{ $library }}</li>
+                            <li class="cursor-default rounded-full border border-gray-200 px-3 py-1.5 transition duration-200 ease-out hover:border-gray-400 hover:bg-gray-50 hover:text-gray-900 motion-safe:hover:-translate-y-0.5">{{ $library }}</li>
                         @endforeach
                     </ul>
                     <p class="text-xs leading-relaxed text-gray-500">React powers the Border Beam and MetalFx decorations; Blade and Livewire provide the application's interface.</p>
