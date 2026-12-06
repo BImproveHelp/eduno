@@ -99,6 +99,33 @@ Google sign-in are currently presentation templates.
    Open [http://localhost:8000](http://localhost:8000). For compiled assets
    instead of the development server, run `npm run build`.
 
+### Public landing page
+
+The home route (`/`) presents Eduno's complete management structure, using the
+same module navigation as the dashboard in a collapsible, explorer-style tree
+rooted at `educoapp.org`. Available pages link into the existing login flow,
+while unimplemented features are marked as coming soon. Login is
+available at `/login`, and registration remains at `/register`. Signed-in users
+can also visit the landing page and return to their dashboard.
+
+The "Built with" section introduces the languages, frameworks, and active UI
+libraries. Its bundled technology logos are from [Simple Icons](https://simpleicons.org)
+(CC0); they do not require a third-party image service.
+
+The footer links to the public [GitHub repository](https://github.com/BImproveHelp/eduno),
+the issue tracker, and `/updates`. The Updates page shows GitHub commits grouped
+by date (UTC), newest first, with links to each commit and pagination for older
+history. Each page of commits is cached for five minutes. Only changes pushed to
+the repository's default branch appear; local, unpushed work does not.
+
+The timeline uses GitHub's public API without requiring a token. On a busy
+deployment, set the optional `GITHUB_TOKEN` environment variable to increase the
+API rate limit. Keep the token server-side and never commit it. API failures
+display an explicit notice with a link to GitHub's commit history.
+The footer's metallic chip previews the latest commit without delaying the
+landing page render. The clone command on Updates has a copy button with a
+Torph-animated confirmation. Both effects respect reduced-motion preferences.
+
 ### First sign-in
 
 Register an account, verify the six-digit email code, and then log in. The code

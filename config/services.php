@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'github' => [
+        'repository' => 'BImproveHelp/eduno',
+        'token' => env('GITHUB_TOKEN', ''),
+    ],
+
 ];

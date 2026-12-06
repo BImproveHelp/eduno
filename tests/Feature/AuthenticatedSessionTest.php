@@ -3,6 +3,13 @@
 use App\Models\User;
 use Illuminate\Auth\SessionGuard;
 
+test('the login form is available at the dedicated login URL', function () {
+    $this->get('/login')->assertOk()
+        ->assertSee('<title>Eduno | Login</title>', false)
+        ->assertSee('action="'.route('login.store').'"', false)
+        ->assertSee('name="password"', false);
+});
+
 test('a verified active user can log in and clear pending registration details', function () {
     $user = User::factory()->create(['email' => 'jamie@example.com', 'status' => 'active']);
 

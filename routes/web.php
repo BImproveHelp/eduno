@@ -12,11 +12,16 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicApplicationController;
 use App\Http\Controllers\RegistrationController;
 use App\Http\Controllers\StudentAdmissionController;
+use App\Http\Controllers\UpdatesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+Route::view('/', 'welcome')->name('home');
+Route::get('/updates', UpdatesController::class)->name('updates');
+Route::get('/updates/latest', [UpdatesController::class, 'latest'])->name('updates.latest');
+
 Route::middleware('guest')->group(function () {
-    Route::view('/', 'login')->name('login');
+    Route::view('/login', 'login')->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:5,1,login-')->name('login.store');
     Route::view('/register', 'register')->name('register');
     Route::post('/register', [RegistrationController::class, 'store'])->middleware('throttle:5,1,registration-')->name('register.store');

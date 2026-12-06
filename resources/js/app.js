@@ -6,6 +6,29 @@ if (document.querySelector('[data-employee-table]')) {
     import('./employee-table.js');
 }
 
+if (document.querySelector('[data-landing-beam]')) {
+    import('./landing-beam.js').catch((error) => {
+        console.error('Unable to load the landing page border effects.', error);
+    });
+}
+
+if (document.querySelector('[data-latest-commit], [data-copy-command]')) {
+    import('./public-interactions.js').catch((error) => {
+        const commitLabel = document.querySelector('[data-commit-label]');
+        if (commitLabel) commitLabel.textContent = 'Update unavailable';
+        console.error('Unable to load the public page interactions.', error);
+    });
+}
+
+document.querySelectorAll('[data-mobile-menu]').forEach((menu) => {
+    menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => menu.open = false));
+    document.addEventListener('click', (event) => {
+        if (!menu.contains(event.target)) {
+            menu.open = false;
+        }
+    });
+});
+
 const academicCalendar = document.querySelector('[data-academic-calendar]');
 
 if (academicCalendar) {

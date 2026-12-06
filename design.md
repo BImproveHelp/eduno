@@ -13,6 +13,12 @@ over decoration.
 - Avoid gradients, shadows, illustrations, decorative shapes, oversized rounding,
   or promotional panels.
 - Keep navigation, forms, and content visually consistent.
+- Exception: the public landing page (`/`) may use a gray-to-transparent hero
+  gradient and a dark `bg-gray-900` footer, staying within the gray palette. Its
+  hero tagline and primary call to action may use the `border-beam` package
+  for a subtle animated border, disabled for reduced motion.
+  The shared public footer may use a small `metal-fx` latest-commit chip beside
+  Updates; the clone command's copy confirmation may use Torph text morphing.
 
 ## Visual foundations
 

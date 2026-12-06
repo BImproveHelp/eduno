@@ -1,11 +1,43 @@
 <?php
 
-test('returns a successful response', function () {
+use App\Models\User;
+
+test('the home page welcomes guests and links to authentication and the complete structure', function () {
     $response = $this->get('/');
 
     $response->assertOk()
-        ->assertSee('<title>Eduno | Login</title>', false)
-        ->assertSee('href="'.asset('favicon.svg').'?v=eduno"', false);
+        ->assertSee('<title>Eduno | Welcome</title>', false)
+        ->assertSee('href="'.asset('favicon.svg').'?v=eduno"', false)
+        ->assertSee('href="'.url('/login').'"', false)
+        ->assertSee('href="'.route('register').'"', false)
+        ->assertSee('Explore the complete structure')
+        ->assertSee('Organization Management')
+        ->assertSee('Student Management')
+        ->assertSee('Staff &amp; HR Management', false)
+        ->assertSee('Course &amp; Academic Management', false)
+        ->assertSee('Timetable Management')
+        ->assertSee('Fee Management')
+        ->assertSee('Reports')
+        ->assertSee('Inventory &amp; Asset Management', false)
+        ->assertSee('href="'.route('admissions.applications').'"', false)
+        ->assertSee('Coming soon')
+        ->assertSee('educoapp.org')
+        ->assertSee('href="https://github.com/BImproveHelp/eduno"', false)
+        ->assertSee('href="https://github.com/BImproveHelp/eduno/issues/new/choose"', false)
+        ->assertSee('href="'.route('updates').'"', false)
+        ->assertSee('<details class="group/folder">', false)
+        ->assertDontSee('name="password"', false);
+});
+
+test('signed-in users can visit the landing page and return to their dashboard', function () {
+    $user = User::factory()->create(['status' => 'active']);
+
+    $this->actingAs($user)->get('/')
+        ->assertOk()
+        ->assertSee('Open dashboard')
+        ->assertSee('href="'.route('dashboard').'"', false)
+        ->assertDontSee('href="'.route('login').'"', false)
+        ->assertDontSee('href="'.route('register').'"', false);
 });
 
 test('not found pages use Eduno branding', function () {

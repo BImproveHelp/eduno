@@ -9,11 +9,16 @@
     "dependencies": {
         "@calendarjs/ce": "1.1.0",
         "@tailwindcss/vite": "^4.1.11",
+        "border-beam": "^1.4.1",
         "concurrently": "^10.0.3",
         "datatables.net-dt": "^3.1.6",
         "filepond": "^4.32.11",
         "laravel-vite-plugin": "^3.1",
+        "metal-fx": "^2.0.11",
+        "react": "^19.2.0",
+        "react-dom": "^19.2.0",
         "tailwindcss": "^4.0.7",
+        "torph": "^0.2.0",
         "vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
         "vite-plus": "1.4.0"
     },

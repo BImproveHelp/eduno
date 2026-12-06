@@ -49,6 +49,12 @@
     }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    [data-landing-beam] {
+        display: none;
+    }
+}
+
 @media (width < 48rem) {
     .dashboard-navigation {
         position: absolute;
