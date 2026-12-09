@@ -128,6 +128,40 @@ point to `/build/assets/` on your domain, not `localhost`, `[::1]`, or port `517
 Laravel uses `public/hot` to select the development server even when compiled
 assets exist and `APP_ENV=production`; changing `.htaccess` alone cannot fix this.
 
+### Waitlist and superadmin
+
+New registrations are saved as pending accounts and redirected to a waitlist
+confirmation page. No OTP is sent for new requests. The superadmin Users page
+lists pending, active, and inactive accounts in a compact DataTables table with
+server-side search, sorting, and pagination. Livewire handles rounded
+account-access switches and refreshes without replacing DataTables' managed DOM. Superadmin
+pages use Space Grotesk from Google Fonts, downloaded and self-hosted during the build. Rebuild assets with `npm run build` after
+deploying these UI changes. Activation marks the email verified; reactivation
+preserves the original verification date. Deactivation prevents login and ends
+existing user sessions on their next protected request, including Livewire updates. All users remain
+listed after status changes. Passwords and OTP values are never exposed.
+
+Run migrations, then provision an administrator from the server terminal:
+
+```sh
+php artisan migrate --force
+php artisan db:seed --class=SuperAdminSeeder
+```
+
+The seeder creates the `admin` username and prompts privately for a unique
+password of at least 12 characters. Nothing appears while you type the password;
+press Enter, then type it again and press Enter to confirm. The seeder leaves an
+existing `admin` account unchanged and is not included in the default `db:seed`
+command. Alternatively,
+run `php artisan superadmin:create admin` directly. There is no shared default
+password. Sign in at `/superadmin/login`. The
+dashboard counts anonymous unique browser sessions on the landing, updates, and
+registration pages. It stores a keyed hash of the session identifier, not raw
+IP addresses or browser fingerprints. Landing settings accept page metadata, an
+HTTPS Open Graph image URL, a Google Analytics measurement ID, and a Meta Pixel
+ID. They generate only the corresponding standard tags; arbitrary scripts are
+not accepted.
+
 ### Public landing page
 
 The home route (`/`) presents Eduno's complete management structure, using the

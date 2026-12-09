@@ -18,7 +18,7 @@
             <div class="flex min-w-0 items-center gap-2">
                 <a href="{{ route('updates') }}" class="shrink-0 py-1 hover:text-white">Updates</a>
                 <a href="{{ route('updates') }}" data-latest-commit data-feed-url="{{ route('updates.latest') }}" aria-label="Latest commit" class="min-w-0 max-w-32 flex-1">
-                    <div data-commit-label class="block truncate rounded-full bg-white px-2.5 py-1 text-[11px] leading-5 text-gray-900">Latest commit</div>
+                    <div data-commit-label class="block truncate rounded bg-white px-2.5 py-1 text-[11px] leading-5 text-gray-900">Latest commit</div>
                 </a>
             </div>
         </nav>

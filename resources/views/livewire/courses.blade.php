@@ -8,9 +8,9 @@
     @endif
 
     <nav aria-label="Course sections" class="flex flex-wrap gap-2 border-b border-gray-300">
-        <button type="button" wire:click="showList(false)" @if ($tab === 'list' && ! $showBin) aria-current="page" @endif class="cursor-pointer rounded-t px-4 py-2 text-sm {{ $tab === 'list' && ! $showBin ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">Courses</button>
-        <button type="button" wire:click="create" @if ($tab === 'form') aria-current="page" @endif class="cursor-pointer rounded-t px-4 py-2 text-sm {{ $tab === 'form' ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $editingId ? 'Edit course' : 'Add course' }}</button>
-        <button type="button" wire:click="showList(true)" @if ($tab === 'list' && $showBin) aria-current="page" @endif class="cursor-pointer rounded-t px-4 py-2 text-sm {{ $tab === 'list' && $showBin ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">Bin</button>
+        <button type="button" wire:click="showList(false)" @if ($tab === 'list' && ! $showBin) aria-current="page" @endif class="cursor-pointer rounded px-4 py-2 text-sm {{ $tab === 'list' && ! $showBin ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">Courses</button>
+        <button type="button" wire:click="create" @if ($tab === 'form') aria-current="page" @endif class="cursor-pointer rounded px-4 py-2 text-sm {{ $tab === 'form' ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $editingId ? 'Edit course' : 'Add course' }}</button>
+        <button type="button" wire:click="showList(true)" @if ($tab === 'list' && $showBin) aria-current="page" @endif class="cursor-pointer rounded px-4 py-2 text-sm {{ $tab === 'list' && $showBin ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">Bin</button>
     </nav>
 
     @if ($tab === 'form')
@@ -102,7 +102,7 @@
                 <div class="md:col-span-2">
                     <label for="course-status" class="inline-flex cursor-pointer items-center gap-3 text-sm text-gray-600">
                         <input id="course-status" type="checkbox" role="switch" wire:model="form.status" aria-describedby="course-status-error" @error('form.status') aria-invalid="true" @enderror class="peer sr-only">
-                        <span aria-hidden="true" class="relative h-6 w-11 rounded-full bg-gray-300 peer-checked:bg-gray-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500 after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
+                        <span aria-hidden="true" class="relative h-6 w-11 rounded bg-gray-300 peer-checked:bg-gray-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500 after:absolute after:top-1 after:left-1 after:size-4 after:rounded after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
                         Active
                     </label>
                     <p id="course-status-error" role="alert" class="mt-1 text-xs text-red-600">@error('form.status'){{ $message }}@enderror</p>

@@ -22,7 +22,7 @@
     @endif
     <nav aria-label="Application form sections" class="flex flex-wrap gap-2 border-b border-gray-300">
         @foreach ($sections as $section => $label)
-            <button type="button" wire:key="{{ $prefix }}-section-{{ $section }}" wire:click="showSection('{{ $section }}')" aria-pressed="{{ $formSection === $section ? 'true' : 'false' }}" class="cursor-pointer rounded-t px-3 py-2 text-sm {{ $formSection === $section ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $label }}</button>
+            <button type="button" wire:key="{{ $prefix }}-section-{{ $section }}" wire:click="showSection('{{ $section }}')" aria-pressed="{{ $formSection === $section ? 'true' : 'false' }}" class="cursor-pointer rounded px-3 py-2 text-sm {{ $formSection === $section ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $label }}</button>
         @endforeach
     </nav>
 

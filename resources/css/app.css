@@ -5,6 +5,37 @@
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-space-grotesk: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-superadmin] .dt-container {
+    @apply text-sm;
+}
+
+[data-superadmin] .dt-container .dt-input,
+[data-superadmin] .dt-container .dt-paging-button {
+    @apply rounded;
+}
+
+[data-superadmin] .dt-container .dt-input {
+    @apply border-gray-300 px-2 py-1.5;
+}
+
+[data-superadmin] .dt-container .dt-search {
+    @apply relative;
+}
+
+[data-superadmin] .dt-container .dt-search input {
+    @apply ml-0 w-64 max-w-full pl-8;
+}
+
+[data-superadmin] .dt-container .dt-layout-row {
+    @apply my-3;
+}
+
+[data-superadmin] table.dataTable > thead > tr > th,
+[data-superadmin] table.dataTable > tbody > tr > td {
+    @apply px-3 py-2;
 }
 
 @layer base {

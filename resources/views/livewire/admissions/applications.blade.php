@@ -1,6 +1,6 @@
 @php
     $statuses = collect(\App\Models\AdmissionApplication::STATUSES)->mapWithKeys(fn ($status) => [$status => \Illuminate\Support\Str::headline($status)])->all();
-    $tabClass = fn (bool $active) => 'cursor-pointer rounded-t px-4 py-2 text-sm '.($active ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100');
+    $tabClass = fn (bool $active) => 'cursor-pointer rounded px-4 py-2 text-sm '.($active ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100');
 @endphp
 <div class="flex w-full flex-col gap-6" data-admissions>
     <p class="text-gray-600">Fill applications on behalf of students or share the online form link. Submitted applications move to Admission Approval.</p>
@@ -21,7 +21,7 @@
         </div>
         <label class="inline-flex cursor-pointer items-center gap-3">
             <input type="checkbox" role="switch" wire:change="toggleAcceptingApplications" @checked($organisation?->accepting_applications) class="peer sr-only">
-            <span aria-hidden="true" class="relative h-6 w-11 rounded-full bg-gray-300 peer-checked:bg-gray-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500 after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
+            <span aria-hidden="true" class="relative h-6 w-11 rounded bg-gray-300 peer-checked:bg-gray-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500 after:absolute after:top-1 after:left-1 after:size-4 after:rounded after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
             <span class="text-sm">Accept online applications</span>
         </label>
     </section>

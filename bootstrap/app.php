@@ -12,7 +12,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->redirectUsersTo(fn () => route('dashboard'));
+        $middleware->redirectGuestsTo(fn (Request $request) => $request->is('superadmin*')
+            ? route('superadmin.login')
+            : route('login'));
+        $middleware->redirectUsersTo(fn (Request $request) => $request->is('superadmin*')
+            ? route('superadmin.dashboard')
+            : route('dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

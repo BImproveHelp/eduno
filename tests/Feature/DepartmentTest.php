@@ -34,6 +34,38 @@ test('departments require authentication and completed organisation information'
     Livewire::test('departments')->assertForbidden();
 });
 
+test('an existing Livewire page cannot save departments after account deactivation', function () {
+    $user = departmentUser();
+    $user->status = 'active';
+    $user->save();
+    $page = $this->actingAs($user)->get(route('departments.index'));
+    $page->assertOk()->assertSee('wire:snapshot="', false);
+    $snapshot = html_entity_decode(
+        str($page->getContent())->betweenFirst('wire:snapshot="', '"')->toString(),
+        ENT_QUOTES,
+        'UTF-8',
+    );
+    $user->status = 'inactive';
+    $user->save();
+
+    $this->postJson(Livewire::getUpdateUri(), [
+        'components' => [[
+            'snapshot' => $snapshot,
+            'updates' => [
+                'form.department_code' => 'CSE',
+                'form.department_name' => 'Computer Science',
+                'form.department_type' => 'Academic',
+            ],
+            'calls' => [['method' => 'save', 'params' => []]],
+        ]],
+    ], ['X-Livewire' => 'true'])
+        ->assertRedirect(route('login'))
+        ->assertSessionHasErrors('email');
+
+    $this->assertGuest('web');
+    $this->assertDatabaseCount('departments', 0);
+});
+
 test('users can create and edit departments with all fields and status', function () {
     $user = departmentUser();
     $this->actingAs($user)->get(route('departments.index'))->assertOk()->assertSee('Departments');

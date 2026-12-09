@@ -1,7 +1,7 @@
 @php
     $sources = collect(\App\Models\AdmissionEnquiry::SOURCES)->mapWithKeys(fn ($source) => [$source => \Illuminate\Support\Str::headline($source)])->all();
     $statuses = collect(\App\Models\AdmissionEnquiry::STATUSES)->mapWithKeys(fn ($status) => [$status => \Illuminate\Support\Str::headline($status)])->all();
-    $tabClass = fn (bool $active) => 'cursor-pointer rounded-t px-4 py-2 text-sm '.($active ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100');
+    $tabClass = fn (bool $active) => 'cursor-pointer rounded px-4 py-2 text-sm '.($active ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100');
 @endphp
 <div class="flex w-full flex-col gap-6">
     <p class="text-gray-600">Record walk-in, phone and website enquiries, track follow-ups and convert interested students into applications.</p>

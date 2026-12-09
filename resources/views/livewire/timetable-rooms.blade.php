@@ -13,7 +13,7 @@
         </div>
         <label class="flex items-center gap-3">
             <input type="checkbox" role="switch" wire:model="form.active" class="peer sr-only">
-            <span class="relative h-6 w-11 rounded-full bg-gray-300 after:absolute after:start-1 after:top-1 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-gray-600 peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500"></span>
+            <span class="relative h-6 w-11 rounded bg-gray-300 after:absolute after:start-1 after:top-1 after:size-4 after:rounded after:bg-white after:transition-transform peer-checked:bg-gray-600 peer-checked:after:translate-x-5 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500"></span>
             <span>Active</span>
         </label>
         @error('form.active') <p role="alert" class="text-xs text-red-600">{{ $message }}</p> @enderror

@@ -11,26 +11,55 @@ use App\Http\Controllers\OrganisationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicApplicationController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\SuperAdminAuthController;
+use App\Http\Controllers\SuperAdminDashboardController;
+use App\Http\Controllers\SuperAdminRegistrationController;
+use App\Http\Controllers\SuperAdminSettingsController;
+use App\Http\Controllers\WaitlistActivationController;
+use App\Http\Controllers\WelcomeController;
 use App\Http\Controllers\StudentAdmissionController;
 use App\Http\Controllers\UpdatesController;
+use App\Http\Middleware\EnsureActiveUser;
+use App\Http\Middleware\TrackSiteVisit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'welcome')->name('home');
-Route::get('/updates', UpdatesController::class)->name('updates');
+Route::get('/', WelcomeController::class)->middleware(TrackSiteVisit::class)->name('home');
+Route::get('/updates', UpdatesController::class)->middleware(TrackSiteVisit::class)->name('updates');
 Route::get('/updates/latest', [UpdatesController::class, 'latest'])->name('updates.latest');
+Route::view('/waitlist/thanks', 'waitlist-thanks')->name('waitlist.thanks');
+
+Route::prefix('superadmin')->name('superadmin.')->group(function () {
+    Route::middleware('guest:superadmin')->group(function () {
+        Route::get('/login', [SuperAdminAuthController::class, 'create'])->name('login');
+        Route::post('/login', [SuperAdminAuthController::class, 'store'])
+            ->middleware('throttle:5,1,superadmin-')
+            ->name('login.store');
+    });
+
+    Route::middleware('auth:superadmin')->group(function () {
+        Route::get('/', SuperAdminDashboardController::class)->name('dashboard');
+        Route::get('/registrations', [SuperAdminRegistrationController::class, 'index'])->name('registrations.index');
+        Route::get('/registrations/data', [SuperAdminRegistrationController::class, 'data'])->name('registrations.data');
+        Route::post('/registrations/{user}/activate', [WaitlistActivationController::class, 'store'])
+            ->name('registrations.activate');
+        Route::get('/settings', [SuperAdminSettingsController::class, 'edit'])->name('settings.edit');
+        Route::put('/settings', [SuperAdminSettingsController::class, 'update'])->name('settings.update');
+        Route::post('/logout', [SuperAdminAuthController::class, 'destroy'])->name('logout');
+    });
+});
 
 Route::middleware('guest')->group(function () {
     Route::view('/login', 'login')->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:5,1,login-')->name('login.store');
-    Route::view('/register', 'register')->name('register');
+    Route::view('/register', 'register')->middleware(TrackSiteVisit::class)->name('register');
     Route::post('/register', [RegistrationController::class, 'store'])->middleware('throttle:5,1,registration-')->name('register.store');
     Route::view('/forgot-password', 'forgot-password')->name('forgot-password');
     Route::get('/otp', [RegistrationController::class, 'showOtp'])->name('otp');
     Route::post('/otp', [RegistrationController::class, 'verifyOtp'])->middleware('throttle:10,1,verification-')->name('otp.verify');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth:web', EnsureActiveUser::class])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->middleware('throttle:5,1,profile-')->name('profile.update');

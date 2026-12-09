@@ -1,7 +1,11 @@
 import DataTable from 'datatables.net-dt';
 import 'datatables.net-dt/css';
 
-export function initializeResourceTable({ selector, resource, columns, nameField, requestData = () => ({}) }) {
+export function initializeResourceTable({
+    selector, resource, columns, nameField, requestData = () => ({}),
+    renderActions, actionArguments = (button) => [Number(button.dataset.id)],
+    options = {}, keepPageOnRefresh = false,
+}) {
     const container = document.querySelector(selector);
     const tableElement = container.querySelector('table');
     const error = container.querySelector('[data-table-error]');
@@ -24,16 +28,18 @@ export function initializeResourceTable({ selector, resource, columns, nameField
             pageLength: 10,
             lengthMenu: [10, 25, 50, 100],
             order: [[1, 'asc']],
+            ...options,
             ajax: {
                 url: container.dataset.url,
                 data: (data) => Object.assign(data, requestData(container), { bin: bin ? 1 : 0 }),
             },
             columns: [
-                ...columns.map((column) => ({ ...column, render: DataTable.render.text() })),
+                ...columns.map((column) => ({ ...column, render: column.render ?? DataTable.render.text() })),
                 {
                     data: null, orderable: false, searchable: false,
                     render: (data, type, row) => {
                         if (type !== 'display') return '';
+                        if (renderActions) return renderActions(row, container);
                         const actions = document.createElement('div');
                         actions.className = 'flex flex-wrap gap-3';
                         const buttons = bin
@@ -65,7 +71,7 @@ export function initializeResourceTable({ selector, resource, columns, nameField
             if (messages[button.dataset.action] && !window.confirm(messages[button.dataset.action])) return;
             button.disabled = true;
             try {
-                await window.Livewire.find(componentId).call(button.dataset.action, Number(button.dataset.id));
+                await window.Livewire.find(componentId).call(button.dataset.action, ...actionArguments(button));
             } catch (exception) {
                 error.textContent = 'The action could not be completed. Please try again.';
                 error.hidden = false;
@@ -77,8 +83,9 @@ export function initializeResourceTable({ selector, resource, columns, nameField
         window.addEventListener(`${resource}-table-refresh`, (event) => {
             bin = event.detail.bin;
             error.hidden = true;
-            table.ajax.reload();
+            table.ajax.reload(null, !keepPageOnRefresh);
         });
+        container.dispatchEvent(new CustomEvent('resource-table-ready'));
     }
 
     document.addEventListener('livewire:initialized', start, { once: true });

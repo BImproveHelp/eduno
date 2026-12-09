@@ -7,9 +7,9 @@
         <p role="alert" class="rounded border border-red-600 p-4 text-sm text-red-600">{{ $actionError }}</p>
     @endif
     <nav aria-label="Employee sections" class="flex flex-wrap gap-2 border-b border-gray-300">
-        <button type="button" wire:click="showList(false)" @if ($tab === 'list' && ! $showBin) aria-current="page" @endif class="cursor-pointer rounded-t px-4 py-2 text-sm {{ $tab === 'list' && ! $showBin ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">Employees</button>
-        <button type="button" wire:click="create" @if ($tab === 'form') aria-current="page" @endif class="cursor-pointer rounded-t px-4 py-2 text-sm {{ $tab === 'form' ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $editingId ? 'Edit employee' : 'Add employee' }}</button>
-        <button type="button" wire:click="showList(true)" @if ($tab === 'list' && $showBin) aria-current="page" @endif class="cursor-pointer rounded-t px-4 py-2 text-sm {{ $tab === 'list' && $showBin ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">Bin</button>
+        <button type="button" wire:click="showList(false)" @if ($tab === 'list' && ! $showBin) aria-current="page" @endif class="cursor-pointer rounded px-4 py-2 text-sm {{ $tab === 'list' && ! $showBin ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">Employees</button>
+        <button type="button" wire:click="create" @if ($tab === 'form') aria-current="page" @endif class="cursor-pointer rounded px-4 py-2 text-sm {{ $tab === 'form' ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $editingId ? 'Edit employee' : 'Add employee' }}</button>
+        <button type="button" wire:click="showList(true)" @if ($tab === 'list' && $showBin) aria-current="page" @endif class="cursor-pointer rounded px-4 py-2 text-sm {{ $tab === 'list' && $showBin ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">Bin</button>
     </nav>
 
     @if ($tab === 'form')
@@ -30,7 +30,7 @@
             @endif
             <nav aria-label="Employee form sections" class="flex flex-wrap gap-2 border-b border-gray-300">
                 @foreach ($formSections as $section => $label)
-                    <button type="button" wire:click="showSection('{{ $section }}')" aria-pressed="{{ $formSection === $section ? 'true' : 'false' }}" class="cursor-pointer rounded-t px-3 py-2 text-sm {{ $formSection === $section ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $label }}</button>
+                    <button type="button" wire:click="showSection('{{ $section }}')" aria-pressed="{{ $formSection === $section ? 'true' : 'false' }}" class="cursor-pointer rounded px-3 py-2 text-sm {{ $formSection === $section ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $label }}</button>
                 @endforeach
             </nav>
 

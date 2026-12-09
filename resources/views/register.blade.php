@@ -9,7 +9,7 @@
                 @csrf
                 <div class="md:col-span-2">
                     <h1 class="mb-2 text-4xl font-bold">Register</h1>
-                    <p class="text-gray-600">Please enter your credentials to register.</p>
+                    <p class="text-gray-600">Registration is currently managed through our waitlist. Submit your details and our team will review your request before activating your account.</p>
                 </div>
                 <div class="min-w-0">
                     <label for="name" class="block mb-1 text-sm text-gray-600">Name</label>
@@ -38,7 +38,7 @@
                     <input type="password" id="password_confirmation" name="password_confirmation" autocomplete="new-password" minlength="8" class="w-full rounded border border-gray-300 p-2 focus:outline-2 focus:outline-offset-2 focus:outline-gray-500" required>
                 </div>
                 <div class="flex flex-col gap-3 md:col-span-2">
-                    <button type="submit" class="w-full cursor-pointer rounded border border-gray-300 bg-gray-100 p-2 text-gray-900 hover:bg-gray-200 focus:outline-2 focus:outline-offset-2 focus:outline-gray-500">Register</button>
+                    <button type="submit" class="w-full cursor-pointer rounded border border-gray-900 bg-gray-900 p-2 font-medium text-white hover:bg-gray-700 focus:outline-2 focus:outline-offset-2 focus:outline-gray-500">Join the waitlist</button>
                     <div>
                         <button type="button" disabled aria-describedby="google-signin-hint" class="w-full rounded border border-gray-300 bg-white p-2 text-gray-500">Sign in with Google</button>
                         <p id="google-signin-hint" class="mt-1 text-center text-xs text-gray-500">Google sign-in is not available yet.</p>

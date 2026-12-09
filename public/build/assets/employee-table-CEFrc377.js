@@ -1,0 +1,1 @@
+import{t as e}from"./resource-table-z-Fb7AeK.js";e({selector:`[data-employee-table]`,resource:`employee`,nameField:`name`,requestData:e=>({category:e.dataset.category}),columns:[{data:`employee_code`},{data:`name`},{data:`department`,orderable:!1,searchable:!1},{data:`designation`,orderable:!1,searchable:!1},{data:`status`,searchable:!1}]});

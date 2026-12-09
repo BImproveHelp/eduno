@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\EnsureActiveUser;
 use App\Models\AcademicCalendarEvent;
 use App\Models\AcademicClass;
 use App\Models\AcademicSection;
@@ -19,6 +20,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Livewire\Livewire;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -37,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->configureVite();
+        Livewire::addPersistentMiddleware([EnsureActiveUser::class]);
         foreach ([
             AcademicCalendarEvent::class, AcademicClass::class, AcademicSection::class,
             AdmissionApplication::class, AdmissionEnquiry::class, Course::class, Employee::class,

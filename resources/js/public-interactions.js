@@ -13,7 +13,7 @@ if (chip) {
 
     const renderChip = () => {
         const content = createElement('span', {
-            className: 'block truncate rounded-full bg-white px-2.5 py-1 text-[11px] leading-5 text-gray-900',
+            className: 'block truncate rounded bg-white px-2.5 py-1 text-[11px] leading-5 text-gray-900',
         }, text);
         root.render(reducedMotion.matches ? content : createElement(
             MetalFx,

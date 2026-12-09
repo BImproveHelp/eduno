@@ -1,5 +1,5 @@
 @php
-    $switchTrack = 'relative h-6 w-11 shrink-0 rounded-full bg-gray-300 peer-checked:bg-gray-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500 after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5';
+    $switchTrack = 'relative h-6 w-11 shrink-0 rounded bg-gray-300 peer-checked:bg-gray-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500 after:absolute after:top-1 after:left-1 after:size-4 after:rounded after:bg-white after:transition-transform peer-checked:after:translate-x-5';
     $selectedIds = array_map('intval', $selected);
 @endphp
 <div class="flex w-full flex-col gap-6">

@@ -2,13 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\RegistrationOtp;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -25,9 +23,7 @@ class RegistrationController extends Controller
 
         $email = mb_strtolower($data['email']);
         $password = Hash::make($data['password']);
-        $otp = str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-
-        $user = DB::transaction(function () use ($data, $email, $password, $otp): User {
+        DB::transaction(function () use ($data, $email, $password): void {
             $matches = User::query()
                 ->where(fn ($query) => $query->where('email', $email)->orWhere('phone', $data['phone']))
                 ->lockForUpdate()
@@ -56,24 +52,15 @@ class RegistrationController extends Controller
                 $user->status = 'pending';
             }
 
-            $user->otp = $otp;
-            $user->otp_expires_at = now()->addMinutes(10);
+            $user->otp = null;
+            $user->otp_expires_at = null;
             $user->otp_attempts = 0;
             $user->save();
-
-            return $user;
         });
 
-        Mail::to($user->email)->send(new RegistrationOtp($otp));
+        $request->session()->forget('registration');
 
-        $request->session()->regenerate();
-        $request->session()->put('registration', [
-            'user_id' => $user->id,
-            'name' => $data['name'],
-            'password' => $password,
-        ]);
-
-        return redirect()->route('otp');
+        return redirect()->route('waitlist.thanks');
     }
 
     public function showOtp(Request $request): View|RedirectResponse

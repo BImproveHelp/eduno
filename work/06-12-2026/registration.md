@@ -1,0 +1,1 @@
+As currently I havn't added any OTP sent mechanism on registration page show a message instead of register button hide it that for now and show a waitlist button when clicked same funcationality as registration but this time it will redirect to a page where showing thank for waiting list soon team will active your account. the page make better so user will get a satisfication.

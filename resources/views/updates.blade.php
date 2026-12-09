@@ -53,7 +53,7 @@
                                         @foreach ($dayCommits as $commit)
                                             <li class="relative pb-6 pl-5 last:pb-0 sm:pl-7">
                                                 <span aria-hidden="true"
-                                                    class="absolute -left-1.5 top-1.5 size-3 rounded-full border-2 border-white bg-gray-500"></span>
+                                                    class="absolute -left-1.5 top-1.5 size-3 rounded border-2 border-white bg-gray-500"></span>
                                                 <article class="flex min-w-0 flex-col gap-2">
                                                     <div
                                                         class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">

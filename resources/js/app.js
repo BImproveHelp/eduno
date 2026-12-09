@@ -6,6 +6,24 @@ if (document.querySelector('[data-employee-table]')) {
     import('./employee-table.js');
 }
 
+if (document.querySelector('[data-user-table]')) {
+    import('./superadmin-users-table.js').catch((error) => {
+        const message = document.querySelector('[data-user-table] [data-table-error]');
+        message.textContent = 'The users table could not load. Reload the page to try again.';
+        message.hidden = false;
+        console.error('Unable to load the superadmin users table.', error);
+    });
+}
+
+if (document.querySelector('[data-registration-chart]')) {
+    import('./superadmin-registrations-chart.js').catch((error) => {
+        const message = document.querySelector('[data-chart-error]');
+        message.textContent = 'The registration chart could not load. Reload the page to try again.';
+        message.hidden = false;
+        console.error('Unable to load the registration chart.', error);
+    });
+}
+
 if (document.querySelector('[data-landing-beam]')) {
     import('./landing-beam.js').catch((error) => {
         console.error('Unable to load the landing page border effects.', error);

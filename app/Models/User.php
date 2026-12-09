@@ -209,6 +209,20 @@ class User extends Authenticatable
         return $attributes === null ? null : (new Organisation)->newFromBuilder($attributes);
     }
 
+    public function setAccountActive(bool $active): void
+    {
+        $this->status = $active ? 'active' : 'inactive';
+
+        if ($active) {
+            $this->email_verified_at ??= now();
+            $this->otp = null;
+            $this->otp_expires_at = null;
+            $this->otp_attempts = 0;
+        }
+
+        $this->save();
+    }
+
     /**
      * Get the attributes that should be cast.
      *

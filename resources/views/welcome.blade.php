@@ -15,9 +15,9 @@
         <main id="main-content">
             <section aria-labelledby="welcome-heading" class="bg-linear-to-b from-gray-200 via-gray-50 to-transparent">
                 <div class="mx-auto flex max-w-4xl flex-col items-center gap-5 px-4 pb-12 pt-10 text-center sm:gap-6 sm:px-6 sm:pb-16 sm:pt-24">
-                    <div class="relative inline-flex max-w-full rounded-full">
-                        <a href="https://educoapp.org" class="inline-flex max-w-full items-center gap-2 rounded-full border border-gray-300 bg-white px-3 py-1 text-xs text-gray-600 hover:text-gray-900">
-                            <span class="size-1.5 shrink-0 rounded-full bg-gray-500" aria-hidden="true"></span>
+                    <div class="relative inline-flex max-w-full rounded">
+                        <a href="https://educoapp.org" class="inline-flex max-w-full items-center gap-2 rounded border border-gray-300 bg-white px-3 py-1 text-xs text-gray-600 hover:text-gray-900">
+                            <span class="size-1.5 shrink-0 rounded bg-gray-500" aria-hidden="true"></span>
                             <span>educoapp.org<span class="hidden sm:inline"> &middot; Education management, in one place</span></span>
                         </a>
                         <div data-landing-beam="light" aria-hidden="true" class="pointer-events-none absolute inset-0 z-10"></div>
@@ -149,7 +149,7 @@
                     <h3 class="text-sm font-medium text-gray-600">UI libraries</h3>
                     <ul class="flex flex-wrap gap-2 text-xs text-gray-600">
                         @foreach (['Border Beam', 'MetalFx', 'Torph', 'React', 'FilePond', 'DataTables', 'CalendarJS'] as $library)
-                            <li class="cursor-default rounded-full border border-gray-200 px-3 py-1.5 transition duration-200 ease-out hover:border-gray-400 hover:bg-gray-50 hover:text-gray-900 motion-safe:hover:-translate-y-0.5">{{ $library }}</li>
+                            <li class="cursor-default rounded border border-gray-200 px-3 py-1.5 transition duration-200 ease-out hover:border-gray-400 hover:bg-gray-50 hover:text-gray-900 motion-safe:hover:-translate-y-0.5">{{ $library }}</li>
                         @endforeach
                     </ul>
                     <p class="text-xs leading-relaxed text-gray-500">React powers the Border Beam and MetalFx decorations; Blade and Livewire provide the application's interface.</p>

@@ -317,7 +317,7 @@ new class extends Component
                 <div class="md:col-span-2">
                     <label for="department-status" class="inline-flex cursor-pointer items-center gap-3 text-sm text-gray-600">
                         <input id="department-status" type="checkbox" role="switch" wire:model="form.status" aria-describedby="status-error" @error('form.status') aria-invalid="true" @enderror class="peer sr-only">
-                        <span aria-hidden="true" class="relative h-6 w-11 rounded-full bg-gray-300 peer-checked:bg-gray-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500 after:absolute after:top-1 after:left-1 after:size-4 after:rounded-full after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
+                        <span aria-hidden="true" class="relative h-6 w-11 rounded bg-gray-300 peer-checked:bg-gray-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gray-500 after:absolute after:top-1 after:left-1 after:size-4 after:rounded after:bg-white after:transition-transform peer-checked:after:translate-x-5"></span>
                         Active
                     </label>
                     <p id="status-error" role="alert" class="mt-1 text-xs text-red-600">@error('form.status'){{ $message }}@enderror</p>

@@ -1,5 +1,5 @@
 @php
-    $tabClass = fn (bool $active) => 'cursor-pointer rounded-t px-4 py-2 text-sm '.($active ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100');
+    $tabClass = fn (bool $active) => 'cursor-pointer rounded px-4 py-2 text-sm '.($active ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100');
     $sectionKeys = array_keys(\App\Livewire\StudentRegistrations::SECTIONS);
     $sectionIndex = array_search($formSection, $sectionKeys, true);
     $previousSection = $sectionIndex > 0 ? $sectionKeys[$sectionIndex - 1] : null;
@@ -38,7 +38,7 @@
             @endif
             <nav aria-label="Student form sections" class="flex flex-wrap gap-2 border-b border-gray-300">
                 @foreach (\App\Livewire\StudentRegistrations::SECTIONS as $section => $label)
-                    <button type="button" wire:key="student-section-{{ $section }}" wire:click="showSection('{{ $section }}')" aria-pressed="{{ $formSection === $section ? 'true' : 'false' }}" class="cursor-pointer rounded-t px-3 py-2 text-sm {{ $formSection === $section ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $label }}</button>
+                    <button type="button" wire:key="student-section-{{ $section }}" wire:click="showSection('{{ $section }}')" aria-pressed="{{ $formSection === $section ? 'true' : 'false' }}" class="cursor-pointer rounded px-3 py-2 text-sm {{ $formSection === $section ? 'bg-gray-200 font-semibold' : 'hover:bg-gray-100' }}">{{ $label }}</button>
                 @endforeach
             </nav>
 

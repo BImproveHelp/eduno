@@ -1,6 +1,5 @@
 <?php
 
-use App\Mail\RegistrationOtp;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -16,32 +15,30 @@ function registrationDetails(array $overrides = []): array
     ], $overrides);
 }
 
-test('registration stores a pending user and emails a code', function () {
+test('the registration form offers the waitlist instead of direct account registration', function () {
+    $this->get(route('register'))
+        ->assertOk()
+        ->assertSee('Join the waitlist')
+        ->assertSee('our team will review your request')
+        ->assertDontSee('>Register</button>', false);
+});
+
+test('registration stores a pending waitlist account without sending an OTP', function () {
     Mail::fake();
 
     $response = $this->post(route('register.store'), registrationDetails(['status' => 'active']));
 
     $user = User::where('email', 'jamie@example.com')->firstOrFail();
-    $response->assertRedirect(route('otp'))->assertSessionHas('registration.user_id', $user->id);
+    $response->assertRedirect(route('waitlist.thanks'))->assertSessionMissing('registration');
     expect($user->status)->toBe('pending')
         ->and($user->phone)->toBe('+15551234567')
-        ->and($user->otp)->toMatch('/^\d{6}$/')
+        ->and($user->otp)->toBeNull()
+        ->and($user->otp_expires_at)->toBeNull()
         ->and(Hash::check('password123', $user->password))->toBeTrue();
-    Mail::assertSent(RegistrationOtp::class, fn (RegistrationOtp $mail) => $mail->hasTo($user->email) && $mail->otp === $user->otp);
+    Mail::assertNothingSent();
 });
 
-test('a newly registered user can verify the emailed code in the same session', function () {
-    Mail::fake();
-    $this->post(route('register.store'), registrationDetails())->assertRedirect(route('otp'));
-    $user = User::where('email', 'jamie@example.com')->firstOrFail();
-
-    $this->post(route('otp.verify'), ['otp' => $user->otp])->assertRedirect(route('login'));
-
-    expect($user->fresh()->status)->toBe('active');
-    Mail::assertSent(RegistrationOtp::class);
-});
-
-test('a matching pending registration gets a new code without changing credentials before verification', function () {
+test('a matching pending waitlist account keeps its original credentials and clears stale OTP data', function () {
     Mail::fake();
     $user = User::factory()->unverified()->create([
         'email' => 'jamie@example.com',
@@ -55,14 +52,14 @@ test('a matching pending registration gets a new code without changing credentia
 
     $response = $this->post(route('register.store'), registrationDetails());
 
-    $response->assertRedirect(route('otp'));
+    $response->assertRedirect(route('waitlist.thanks'));
     $user->refresh();
     expect(User::count())->toBe(1)
-        ->and($user->otp)->toMatch('/^\d{6}$/')
+        ->and($user->otp)->toBeNull()
         ->and($user->otp_attempts)->toBe(0)
         ->and($user->name)->toBe('Original Name')
         ->and(Hash::check('original-password', $user->password))->toBeTrue();
-    Mail::assertSent(RegistrationOtp::class, fn (RegistrationOtp $mail) => $mail->otp === $user->otp);
+    Mail::assertNothingSent();
 });
 
 test('registration refuses an existing verified or mismatched account', function (array $existing, array $input) {
@@ -91,6 +88,14 @@ test('registration validates required fields and password confirmation', functio
     $response->assertSessionHasErrors(['name', 'email', 'phone', 'password']);
     expect(User::count())->toBe(0);
     Mail::assertNothingSent();
+});
+
+test('the waitlist confirmation page explains what happens next', function () {
+    $this->get(route('waitlist.thanks'))
+        ->assertOk()
+        ->assertSee('Thank you for your interest.')
+        ->assertSee('No verification code is needed right now.')
+        ->assertSee(route('home'));
 });
 
 test('verification activates the account using credentials from the verifying session', function () {

@@ -1,0 +1,1 @@
+import{t as e}from"./resource-table-z-Fb7AeK.js";e({selector:`[data-course-table]`,resource:`course`,nameField:`course_name`,columns:[{data:`course_code`},{data:`course_name`},{data:`department`,orderable:!1,searchable:!1},{data:`course_type`},{data:`status`,searchable:!1}]});

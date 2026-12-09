@@ -1,0 +1,3 @@
+Currently I have login, dashboard everything but those are for the register and manage the organisation but I want another superadmin route and access with different table of superadmin make a table and with default login as admin and password as '$uper@123'.
+
+Inside the UI similar to the user dashboard but here it will show the how many user visited the website, how many try to register those records with there details and OTP (as it's not encrypted) with searching facility on those records. Another for core setting update like push google analytics code to the website, fb code other code with og and meta changes needed to add in the landing page.

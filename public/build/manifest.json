@@ -1,7 +1,7 @@
 {
-  "_fonts-C9MNnjVw.css": {
-    "file": "assets/fonts-C9MNnjVw.css",
-    "src": "_fonts-C9MNnjVw.css"
+  "_fonts-BevAKIMS.css": {
+    "file": "assets/fonts-BevAKIMS.css",
+    "src": "_fonts-BevAKIMS.css"
   },
   "_instrument-sans-400-normal-D1W7dsQl.woff": {
     "file": "assets/instrument-sans-400-normal-D1W7dsQl.woff",
@@ -38,8 +38,8 @@
     "file": "assets/resource-table-Cevg4qi-.css",
     "src": "_resource-table-Cevg4qi-.css"
   },
-  "_resource-table-DEZDIQy_.js": {
-    "file": "assets/resource-table-DEZDIQy_.js",
+  "_resource-table-z-Fb7AeK.js": {
+    "file": "assets/resource-table-z-Fb7AeK.js",
     "name": "resource-table",
     "css": [
       "assets/resource-table-Cevg4qi-.css"
@@ -49,8 +49,12 @@
     "file": "assets/rolldown-runtime-pP25SEvz.js",
     "name": "rolldown-runtime"
   },
+  "_space-grotesk-variable-normal-BhU9QXUp.woff2": {
+    "file": "assets/space-grotesk-variable-normal-BhU9QXUp.woff2",
+    "src": "_space-grotesk-variable-normal-BhU9QXUp.woff2"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-B-IpdjaY.css",
+    "file": "assets/app-D6pOj01l.css",
     "name": "app",
     "names": [
       "app.css"
@@ -71,13 +75,15 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-DM3Pw9CM.js",
+    "file": "assets/app-BUhEo86L.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "dynamicImports": [
       "resources/js/course-table.js",
       "resources/js/employee-table.js",
+      "resources/js/superadmin-users-table.js",
+      "resources/js/superadmin-registrations-chart.js",
       "resources/js/landing-beam.js",
       "resources/js/public-interactions.js",
       "resources/js/academic-calendar.js",
@@ -85,21 +91,21 @@
     ]
   },
   "resources/js/course-table.js": {
-    "file": "assets/course-table-D0dEq9K0.js",
+    "file": "assets/course-table-D6dwAL1A.js",
     "name": "course-table",
     "src": "resources/js/course-table.js",
     "isDynamicEntry": true,
     "imports": [
-      "_resource-table-DEZDIQy_.js"
+      "_resource-table-z-Fb7AeK.js"
     ]
   },
   "resources/js/employee-table.js": {
-    "file": "assets/employee-table-D6Pd2hPt.js",
+    "file": "assets/employee-table-CEFrc377.js",
     "name": "employee-table",
     "src": "resources/js/employee-table.js",
     "isDynamicEntry": true,
     "imports": [
-      "_resource-table-DEZDIQy_.js"
+      "_resource-table-z-Fb7AeK.js"
     ]
   },
   "resources/js/file-inputs.js": {
@@ -124,12 +130,27 @@
     ]
   },
   "resources/js/public-interactions.js": {
-    "file": "assets/public-interactions-CsKTp-mn.js",
+    "file": "assets/public-interactions-CduDyHFD.js",
     "name": "public-interactions",
     "src": "resources/js/public-interactions.js",
     "isDynamicEntry": true,
     "imports": [
       "_jsx-runtime-Bh0a6Smw.js"
+    ]
+  },
+  "resources/js/superadmin-registrations-chart.js": {
+    "file": "assets/superadmin-registrations-chart-KHUCwLTL.js",
+    "name": "superadmin-registrations-chart",
+    "src": "resources/js/superadmin-registrations-chart.js",
+    "isDynamicEntry": true
+  },
+  "resources/js/superadmin-users-table.js": {
+    "file": "assets/superadmin-users-table-KlhrWKO2.js",
+    "name": "superadmin-users-table",
+    "src": "resources/js/superadmin-users-table.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_resource-table-z-Fb7AeK.js"
     ]
   }
 }

@@ -146,3 +146,28 @@ test('logout ends authentication and clears the session', function () {
     $this->assertGuest();
     $this->get(route('dashboard'))->assertRedirect(route('login'));
 });
+
+test('deactivation ends an existing session before protected reads or writes', function (string $method, string $route, array $payload) {
+    $user = User::factory()->create(['name' => 'Original Name', 'status' => 'active']);
+    $this->post(route('login.store'), [
+        'email' => $user->email,
+        'password' => 'password',
+    ])->assertRedirect(route('dashboard'));
+    $user->status = 'inactive';
+    $user->save();
+    $this->app['auth']->forgetGuards();
+
+    $this->withSession(['private-data' => 'value'])
+        ->call($method, route($route), $payload)
+        ->assertRedirect(route('login'))
+        ->assertSessionMissing('private-data')
+        ->assertSessionHasErrors([
+            'email' => 'Your account is not active or verified. Please contact the team for access.',
+        ]);
+
+    $this->assertGuest('web');
+    $this->assertDatabaseHas('users', ['id' => $user->id, 'name' => 'Original Name', 'status' => 'inactive']);
+})->with([
+    'dashboard read' => ['GET', 'dashboard', []],
+    'profile write' => ['PUT', 'profile.update', ['name' => 'Changed Name', 'email' => 'changed@example.com']],
+]);
