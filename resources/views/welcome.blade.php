@@ -122,6 +122,62 @@
                 </div>
             </section>
 
+            <section id="module-highlights" aria-labelledby="module-highlights-heading" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-6 px-4 pb-12 sm:px-6 sm:pb-16">
+                <div class="flex flex-col gap-3 border-t border-gray-200 pt-10 sm:pt-12">
+                    <p class="text-xs font-medium uppercase tracking-widest text-gray-500">Made for your everyday work</p>
+                    <h2 id="module-highlights-heading" class="max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-4xl">Less switching. More getting things done.</h2>
+                    <p class="max-w-2xl text-pretty leading-relaxed text-gray-600">Start with the tools available today. Set up your organisation, then choose the modules that fit the way your institution works.</p>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ([
+                        ['organisation', 'Your institution, organised.', 'Keep your institution profile and departments together, so every next step has a clear starting point.', ['Institution profile', 'Departments']],
+                        ['students', 'A clearer path to admission.', 'Bring enquiries, applications, and approvals into one flow, from first contact to student registration.', ['Enquiries & approvals', 'Student IDs']],
+                        ['academics', 'Give learning a structure.', 'Connect subjects, syllabi, and lesson plans to keep your academic information easier to navigate.', ['Subjects & syllabi', 'Lesson planning']],
+                        ['staff', 'Know the people behind it.', 'Organise teaching, non-teaching, and contract staff records with their designations and private documents.', ['Employee records', 'Private documents']],
+                        ['hostel', 'Make room for everyone.', 'See your rooms and beds, allocate residents, and check availability without losing the bigger picture.', ['Rooms & beds', 'Bed allocation']],
+                        ['inventory', 'Keep your assets in view.', 'Organise equipment and supplies, record stock movements, and follow where your assets are assigned.', ['Stock records', 'Asset tracking']],
+                    ] as [$key, $title, $description, $highlights])
+                        <article class="group flex flex-col gap-5 rounded border border-gray-200 bg-linear-to-b from-gray-50/80 to-white p-5 transition-colors hover:border-gray-400 sm:p-6">
+                            <div class="flex items-center justify-between gap-3">
+                                <span class="grid size-11 place-items-center rounded border border-gray-200 bg-white text-gray-700 transition-colors group-hover:border-gray-300 group-hover:text-gray-900">
+                                    <x-icon :name="$navigation[$key]['icon']" />
+                                </span>
+                                <span class="font-mono text-xs text-gray-400" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }} / 06</span>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <p class="text-xs font-medium text-gray-500">{{ $navigation[$key]['label'] }}</p>
+                                <h3 class="text-xl font-semibold tracking-tight">{{ $title }}</h3>
+                                <p class="text-sm leading-relaxed text-gray-600">{{ $description }}</p>
+                            </div>
+                            <ul class="mt-auto flex flex-wrap gap-2 border-t border-gray-100 pt-4">
+                                @foreach ($highlights as $highlight)
+                                    <li class="inline-flex items-center gap-1.5 rounded bg-gray-100/80 px-2 py-1 text-xs text-gray-600">
+                                        <x-icon name="check" size="size-3" />
+                                        {{ $highlight }}
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </article>
+                    @endforeach
+                </div>
+
+                <div class="flex flex-col gap-6 rounded bg-gray-900 p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+                    <div class="flex max-w-xl flex-col gap-2">
+                        <h3 class="text-2xl font-semibold tracking-tight">One account. A more organised day.</h3>
+                        <p class="text-sm leading-relaxed text-gray-300">Request your account through the waitlist. Once our team activates it, set up your organisation and start building your workspace.</p>
+                    </div>
+                    <div class="flex shrink-0 flex-col items-start gap-3">
+                        @auth
+                            <a href="{{ route('dashboard') }}" class="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-100 sm:w-auto">Open your workspace <x-icon name="arrow" size="size-4" /></a>
+                        @else
+                            <a href="{{ route('register') }}" class="inline-flex w-full items-center justify-center gap-3 rounded bg-white px-5 py-3 text-sm font-semibold text-gray-900 hover:bg-gray-100 sm:w-auto">Create your Eduno account <x-icon name="arrow" size="size-4" /></a>
+                        @endauth
+                        <a href="#getting-started" class="text-sm text-gray-300 underline-offset-4 hover:text-white hover:underline">See the three setup steps &rarr;</a>
+                    </div>
+                </div>
+            </section>
+
             <section id="technology" aria-labelledby="technology-heading" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-6 px-4 pb-12 sm:px-6">
                 <div class="flex flex-col gap-2 border-t border-gray-300 pt-10">
                     <h2 id="technology-heading" class="text-2xl font-semibold">Built with tools you know</h2>
@@ -156,24 +212,45 @@
                 </div>
             </section>
 
-            <section id="getting-started" aria-labelledby="getting-started-heading" class="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-6 px-4 pb-16 sm:px-6">
-                <div class="flex flex-col gap-2 border-t border-gray-300 pt-12">
-                    <h2 id="getting-started-heading" class="text-2xl font-semibold">Get started with Eduno</h2>
-                    <p class="text-gray-600">Set up your account first, then build your institution's workspace.</p>
+            <section id="getting-started" aria-labelledby="getting-started-heading" class="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 sm:px-6">
+                <div class="relative isolate overflow-hidden rounded border border-sky-100 bg-linear-to-br from-sky-50 via-white to-indigo-50 px-6 py-10 sm:p-10 lg:p-12">
+                    <div class="pointer-events-none absolute -right-20 -top-20 -z-10 size-72 rounded-full bg-sky-100/70 blur-3xl" aria-hidden="true"></div>
+                    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+                        <div class="flex flex-col items-start gap-5">
+                            <span class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/80 px-3 py-1.5 text-xs font-medium text-sky-800">
+                                <x-icon name="sparkles" size="size-3.5" />
+                                Your next chapter starts here
+                            </span>
+                            <h2 id="getting-started-heading" class="max-w-md text-balance text-4xl font-semibold tracking-tight sm:text-5xl">Get started with Eduno</h2>
+                            <p class="max-w-md text-pretty leading-relaxed text-gray-600">You have seen what is possible. Take the first step towards a workspace built around your institution, not scattered records.</p>
+                            @auth
+                                <a href="{{ route('dashboard') }}" class="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-gray-900 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 sm:w-auto">Continue to your dashboard <x-icon name="arrow" size="size-4" /></a>
+                                <p class="text-sm text-gray-600">Your next step is waiting in your workspace.</p>
+                            @else
+                                <div class="flex w-full flex-col items-start gap-3">
+                                    <a href="{{ route('register') }}" class="inline-flex w-full items-center justify-center gap-3 rounded bg-gray-900 px-5 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-gray-700 sm:w-auto">Join the Eduno waitlist <x-icon name="arrow" size="size-4" /></a>
+                                    <p class="max-w-sm text-xs leading-relaxed text-gray-500">Submit your details today. Our team reviews requests before activating accounts.</p>
+                                </div>
+                                <p class="text-sm text-gray-600">Already have an account? <a href="{{ route('login') }}" class="font-medium text-gray-900 underline underline-offset-4 hover:text-gray-600">Log in &rarr;</a></p>
+                            @endauth
+                        </div>
+                        <ol aria-label="Your path to Eduno" class="relative flex flex-col gap-4 before:absolute before:bottom-6 before:left-4 before:top-4 before:w-px before:bg-sky-200">
+                            @foreach ([
+                                ['Join the waitlist', 'Share your name, email, and contact details to request an Eduno account.'],
+                                ['Let us review your request', 'Our team reviews your registration and activates your account before you can sign in.'],
+                                ['Make the workspace yours', 'Once activated, set up your organisation and start with the modules you need.'],
+                            ] as [$title, $description])
+                                <li class="relative flex items-start gap-4">
+                                    <span class="z-10 grid size-8 shrink-0 place-items-center rounded-full border border-sky-200 bg-white text-xs font-semibold text-sky-800">{{ $loop->iteration }}</span>
+                                    <div class="flex min-w-0 flex-1 flex-col gap-2 rounded border border-white bg-white/80 p-4 shadow-sm sm:p-5">
+                                        <h3 class="font-semibold">{{ $title }}</h3>
+                                        <p class="text-sm leading-relaxed text-gray-600">{{ $description }}</p>
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ol>
+                    </div>
                 </div>
-                <ol class="grid gap-4 md:grid-cols-3">
-                    @foreach ([
-                        ['Register and verify', 'Create an account and verify your email using the six-digit code.'],
-                        ['Set up your organisation', 'Login and complete your organisation details to unlock the management pages.'],
-                        ['Start managing', 'Add academic information, admissions, staff, and assets in the available modules.'],
-                    ] as [$title, $description])
-                        <li class="flex flex-col gap-2 rounded border border-gray-300 p-4">
-                            <span class="grid size-8 place-items-center rounded bg-gray-100 text-sm font-semibold">{{ $loop->iteration }}</span>
-                            <h3 class="font-semibold">{{ $title }}</h3>
-                            <p class="text-sm leading-relaxed text-gray-600">{{ $description }}</p>
-                        </li>
-                    @endforeach
-                </ol>
             </section>
         </main>
 

@@ -45,4 +45,9 @@
             <a href="#main-content" class="py-1 hover:text-white">Back to top &uarr;</a>
         </div>
     </div>
+    <div class="mx-auto max-w-6xl px-4 pb-8 pt-2 sm:px-6 sm:pb-12">
+        <a href="https://educoapp.org" class="mx-auto block w-fit rounded focus-visible:outline-2 focus-visible:outline-offset-4">
+            <span class="footer-wordmark">educoapp.org</span>
+        </a>
+    </div>
 </footer>
