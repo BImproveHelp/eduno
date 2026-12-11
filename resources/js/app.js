@@ -59,7 +59,7 @@ if (academicCalendar) {
         });
 }
 
-if (document.querySelector('[data-filepond], [data-courses], [data-employees], [data-admissions]')) {
+if (document.querySelector('[data-filepond], [data-courses], [data-employees], [data-admissions], [data-hostel]')) {
     import('./file-inputs.js');
 }
 
@@ -142,6 +142,35 @@ if (dashboard) {
     }
 
     const navigationToggle = dashboard.querySelector('[data-nav-toggle]');
+    const railTooltip = dashboard.querySelector('[data-rail-tooltip]');
+
+    if (railTooltip) {
+        const tooltipLabel = railTooltip.querySelector('[data-rail-tooltip-label]');
+        const hideTooltip = () => railTooltip.hidden = true;
+        const showTooltip = (event) => {
+            const trigger = event.target.closest('[data-tooltip]');
+            if (!trigger) return hideTooltip();
+            if (trigger.contains(event.relatedTarget)) return;
+            const rect = trigger.getBoundingClientRect();
+            tooltipLabel.textContent = trigger.dataset.tooltip;
+            railTooltip.style.left = `${rect.right + 10}px`;
+            railTooltip.style.top = `${rect.top + rect.height / 2}px`;
+            railTooltip.hidden = false;
+        };
+        const rail = railTooltip.closest('nav');
+
+        rail.addEventListener('mouseover', showTooltip);
+        rail.addEventListener('focusin', (event) => {
+            if (event.target.matches(':focus-visible')) showTooltip(event);
+        });
+        rail.addEventListener('mouseleave', hideTooltip);
+        rail.addEventListener('focusout', hideTooltip);
+        rail.addEventListener('click', hideTooltip);
+        rail.addEventListener('scroll', hideTooltip, true);
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') hideTooltip();
+        });
+    }
     const navigationOverlay = dashboard.querySelector('[data-nav-overlay]');
     const profileMenu = dashboard.querySelector('[data-profile-menu]');
     const quickSearch = dashboard.querySelector('[data-quick-search]');

@@ -3,13 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Support\GitHubCommits;
-use Carbon\CarbonImmutable;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\RequestException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Config;
 use Illuminate\View\View;
 use UnexpectedValueException;
@@ -21,7 +19,7 @@ class UpdatesController extends Controller
         $request->validate(['page' => ['sometimes', 'integer', 'min:1']]);
         $page = $request->integer('page', 1);
         try {
-            $feed = $github->page($page);
+            $commits = $github->paginate($page, route('updates'));
         } catch (ConnectionException|RequestException|UnexpectedValueException $exception) {
             report($exception);
 
@@ -30,14 +28,6 @@ class UpdatesController extends Controller
                 'error' => 'Updates could not be loaded from GitHub right now. Please try again later or view the commit history on GitHub.',
             ], 503);
         }
-
-        $items = collect($feed['commits'])->map(fn (array $commit) => [
-            ...$commit,
-            'date' => CarbonImmutable::parse($commit['date']),
-        ]);
-        $commits = (new Paginator($items, GitHubCommits::PER_PAGE, $page, [
-            'path' => route('updates'),
-        ]))->hasMorePagesWhen($feed['has_more']);
 
         return view('updates', ['commits' => $commits, 'error' => null]);
     }

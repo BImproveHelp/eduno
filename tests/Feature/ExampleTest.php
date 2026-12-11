@@ -6,7 +6,7 @@ test('the home page welcomes guests and links to authentication and the complete
     $response = $this->get('/');
 
     $response->assertOk()
-        ->assertSee('<title>Eduno | Welcome</title>', false)
+        ->assertSee('<title>Eduno | Education management, in one place</title>', false)
         ->assertSee('href="'.asset('favicon.svg').'?v=eduno"', false)
         ->assertSee('href="'.url('/login').'"', false)
         ->assertSee('href="'.route('register').'"', false)

@@ -27,6 +27,7 @@ use Illuminate\Support\Str;
  * @property Carbon|null $email_verified_at
  * @property string $password
  * @property string|null $remember_token
+ * @property list<string>|null $enabled_modules
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
@@ -36,6 +37,55 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    public const ALWAYS_ENABLED_MODULES = ['dashboard'];
+
+    /**
+     * Route name patterns owned by each module. A route shared by several modules stays
+     * reachable while any of them is enabled. Organisation information is not listed
+     * because it is an account page that every module depends on.
+     */
+    public const MODULE_ROUTES = [
+        'organisation' => ['academic-sessions.*', 'departments.*', 'courses.index', 'courses.data', 'courses.attachment', 'classes.index', 'sections.index', 'academic-content.calendar', 'academic-content.holidays', 'academic-content.accreditations'],
+        'students' => ['admissions.*'],
+        'staff' => ['employees.*', 'designations.*'],
+        'academics' => ['courses.create', 'courses.data', 'courses.attachment', 'academic-management.*', 'academic-content.subjects', 'academic-content.subject-mapping', 'academic-content.syllabi', 'academic-content.outcomes', 'academic-content.units', 'academic-content.lessons', 'academic-content.materials', 'academic-content.material-download'],
+        'timetable' => ['timetable.*'],
+        'hostel' => ['hostel.*'],
+        'inventory' => ['inventory.*'],
+    ];
+
+    /** @return list<string> */
+    public static function modulesForRoute(string $routeName): array
+    {
+        return array_keys(array_filter(
+            self::MODULE_ROUTES,
+            fn (array $patterns) => Str::is($patterns, $routeName),
+        ));
+    }
+
+    public function canUseRoute(string $routeName): bool
+    {
+        $modules = self::modulesForRoute($routeName);
+
+        return $modules === [] || array_intersect($modules, array_keys($this->navigationGroups())) !== [];
+    }
+
+    /**
+     * Navigation groups the user chose in Application settings; null means every module.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    public function navigationGroups(): array
+    {
+        $groups = config('navigation');
+        if ($this->enabled_modules === null) {
+            return $groups;
+        }
+        $enabled = [...self::ALWAYS_ENABLED_MODULES, ...$this->enabled_modules];
+
+        return array_filter($groups, fn (string $key) => \in_array($key, $enabled, true), ARRAY_FILTER_USE_KEY);
+    }
 
     /** @return HasOne<Organisation, $this> */
     public function organisation(): HasOne
@@ -174,6 +224,30 @@ class User extends Authenticatable
         return $this->hasMany(InventoryAssignment::class);
     }
 
+    /** @return HasMany<HostelFloor, $this> */
+    public function hostelFloors(): HasMany
+    {
+        return $this->hasMany(HostelFloor::class);
+    }
+
+    /** @return HasMany<HostelRoom, $this> */
+    public function hostelRooms(): HasMany
+    {
+        return $this->hasMany(HostelRoom::class);
+    }
+
+    /** @return HasMany<HostelBed, $this> */
+    public function hostelBeds(): HasMany
+    {
+        return $this->hasMany(HostelBed::class);
+    }
+
+    /** @return HasMany<HostelResident, $this> */
+    public function hostelResidents(): HasMany
+    {
+        return $this->hasMany(HostelResident::class);
+    }
+
     /** @return HasMany<AdmissionEnquiry, $this> */
     public function admissionEnquiries(): HasMany
     {
@@ -234,6 +308,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'otp_expires_at' => 'datetime',
             'password' => 'hashed',
+            'enabled_modules' => 'array',
         ];
     }
 

@@ -6,11 +6,14 @@ use App\Http\Controllers\ClassManagementController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\HelpController;
+use App\Http\Controllers\HostelController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\OrganisationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicApplicationController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SuperAdminAuthController;
 use App\Http\Controllers\SuperAdminDashboardController;
 use App\Http\Controllers\SuperAdminRegistrationController;
@@ -20,11 +23,14 @@ use App\Http\Controllers\WelcomeController;
 use App\Http\Controllers\StudentAdmissionController;
 use App\Http\Controllers\UpdatesController;
 use App\Http\Middleware\EnsureActiveUser;
+use App\Http\Middleware\EnsureModuleEnabled;
 use App\Http\Middleware\TrackSiteVisit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', WelcomeController::class)->middleware(TrackSiteVisit::class)->name('home');
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('/updates', UpdatesController::class)->middleware(TrackSiteVisit::class)->name('updates');
 Route::get('/updates/latest', [UpdatesController::class, 'latest'])->name('updates.latest');
 Route::view('/waitlist/thanks', 'waitlist-thanks')->name('waitlist.thanks');
@@ -59,10 +65,12 @@ Route::middleware('guest')->group(function () {
     Route::post('/otp', [RegistrationController::class, 'verifyOtp'])->middleware('throttle:10,1,verification-')->name('otp.verify');
 });
 
-Route::middleware(['auth:web', EnsureActiveUser::class])->group(function () {
+Route::middleware(['auth:web', EnsureActiveUser::class, EnsureModuleEnabled::class])->group(function () {
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->middleware('throttle:5,1,profile-')->name('profile.update');
+    Route::view('/settings/application', 'application-settings')->name('settings.application');
+    Route::get('/help', HelpController::class)->name('help');
     Route::get('/organisation', [OrganisationController::class, 'edit'])->name('organisation.edit');
     Route::put('/organisation', [OrganisationController::class, 'update'])->name('organisation.update');
     Route::get('/organisation/logo', [OrganisationController::class, 'logo'])->name('organisation.logo');
@@ -140,6 +148,12 @@ Route::middleware(['auth:web', EnsureActiveUser::class])->group(function () {
         Route::get('/files/application-documents/{id}', 'applicationDocument')->whereNumber('id')->name('files.application-document');
         Route::get('/files/students/{id}/photo', 'studentPhoto')->whereNumber('id')->name('files.student-photo');
         Route::get('/files/student-documents/{id}', 'studentDocument')->whereNumber('id')->name('files.student-document');
+    });
+    Route::controller(HostelController::class)->prefix('hostel')->name('hostel.')->group(function () {
+        foreach (['floors', 'rooms', 'layout', 'reports'] as $page) {
+            Route::get('/'.$page, 'index')->defaults('page', $page)->name($page);
+        }
+        Route::get('/residents/{id}/{kind}', 'file')->whereNumber('id')->whereIn('kind', ['photo', 'aadhaar', 'pan'])->name('resident-file');
     });
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 });

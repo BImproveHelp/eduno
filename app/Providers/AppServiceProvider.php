@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Http\Middleware\EnsureActiveUser;
+use App\Http\Middleware\EnsureModuleEnabled;
 use App\Models\AcademicCalendarEvent;
 use App\Models\AcademicClass;
 use App\Models\AcademicSection;
@@ -39,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->configureVite();
-        Livewire::addPersistentMiddleware([EnsureActiveUser::class]);
+        Livewire::addPersistentMiddleware([EnsureActiveUser::class, EnsureModuleEnabled::class]);
         foreach ([
             AcademicCalendarEvent::class, AcademicClass::class, AcademicSection::class,
             AdmissionApplication::class, AdmissionEnquiry::class, Course::class, Employee::class,

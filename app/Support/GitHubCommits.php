@@ -2,6 +2,10 @@
 
 namespace App\Support;
 
+use Carbon\CarbonImmutable;
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Http\Client\RequestException;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Http;
@@ -11,6 +15,23 @@ use UnexpectedValueException;
 class GitHubCommits
 {
     public const PER_PAGE = 20;
+
+    /**
+     * @return Paginator<int, array{sha: string, title: string, body: string, author: string, date: CarbonImmutable}>
+     *
+     * @throws ConnectionException|RequestException|UnexpectedValueException
+     */
+    public function paginate(int $page, string $path, ?string $fragment = null): Paginator
+    {
+        $feed = $this->page($page);
+        $items = collect($feed['commits'])->map(fn (array $commit) => [
+            ...$commit,
+            'date' => CarbonImmutable::parse($commit['date']),
+        ]);
+
+        return (new Paginator($items, self::PER_PAGE, $page, ['path' => $path, 'fragment' => $fragment]))
+            ->hasMorePagesWhen($feed['has_more']);
+    }
 
     /**
      * @return array{commits: list<array{sha: string, title: string, body: string, author: string, date: string}>, has_more: bool}

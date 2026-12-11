@@ -118,6 +118,20 @@ return [
             ['label' => 'Auto Timetable Generator', 'icon' => 'clock'],
         ],
     ],
+    'hostel' => [
+        'label' => 'Hostel Management',
+        'icon' => 'bed',
+        'items' => [
+            ['label' => 'Hostel Setup', 'icon' => 'building', 'children' => [
+                ['label' => 'Floors', 'route' => 'hostel.floors'],
+                ['label' => 'Rooms & Beds', 'route' => 'hostel.rooms'],
+            ]],
+            ['label' => 'Bed Allocation', 'icon' => 'bed', 'route' => 'hostel.layout'],
+            ['label' => 'Reports', 'icon' => 'chart', 'children' => [
+                ['label' => 'Hostel Report', 'route' => 'hostel.reports'],
+            ]],
+        ],
+    ],
     'fees' => [
         'label' => 'Fee Management',
         'icon' => 'credit-card',

@@ -19,6 +19,16 @@ coming soon.
   and private photos and resumes.
 - A bin for departments, courses, designations, and employees, with restore and
   permanent-delete actions.
+- Hostel management: floors, rooms with individually numbered and priced beds,
+  a 3D building view with a 2D floor plan for allocating and vacating beds, and
+  a filterable report of beds and residents. Resident Aadhaar and PAN numbers
+  are encrypted, and photos and ID cards are stored as private files. Guardian
+  details are required only for residents under 18.
+- Application settings (profile menu): choose which modules appear in the left
+  menu. Pages of unselected modules are hidden and redirect to the settings page
+  if opened directly. The dashboard is always shown.
+- Help (question-mark button in the icon rail): an overview of Eduno and every
+  module, followed by paginated GitHub commits, newest first.
 
 Organisation setup is required before accessing the management pages. Records
 and uploaded files are scoped to the signed-in user.
@@ -26,6 +36,23 @@ and uploaded files are scoped to the signed-in user.
 Student management, payroll, timetables, fees, reports, and inventory are
 planned navigation areas rather than complete modules. Password recovery and
 Google sign-in are currently presentation templates.
+
+## Search engine visibility
+
+- The homepage uses the title, description, and optional social-sharing image
+  saved in the superadmin landing settings. It includes canonical, Open Graph,
+  Twitter card, and WebSite/SoftwareApplication structured metadata.
+- `/sitemap.xml` lists the homepage and public updates page. `/robots.txt`
+  advertises that sitemap; both use `APP_URL` for the canonical origin.
+- Account, admission forms/status, and authenticated management pages are
+  marked `noindex`. Older updates pages are also excluded from indexing.
+  Crawler rules are not access controls; authentication still protects records.
+- In production, set `APP_URL=https://educoapp.org`, disable debug mode, and
+  refresh cached configuration after changing environment settings. Ensure
+  HTTP and alternate hosts redirect to the canonical HTTPS origin at the server.
+- After deployment, submit `https://educoapp.org/sitemap.xml` in Google Search
+  Console and request homepage indexing. Metadata and a sitemap help discovery
+  but do not guarantee indexing, ranking, or inclusion in Google's AI Overview.
 
 ## Technology
 

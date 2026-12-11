@@ -4,20 +4,13 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        <title>@isset($siteSettings){{ $siteSettings['meta_title'] }}@else Eduno | {{ trim($__env->yieldContent('page-title')) ?: (trim($__env->yieldContent('dashboard-title')) ?: 'Dashboard') }}@endisset</title>
+        @include('includes.seo')
 
         <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
         <link rel="icon" href="{{ asset('favicon.svg') }}?v=eduno" type="image/svg+xml">
         <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}?v=eduno">
 
         @isset($siteSettings)
-            <meta name="description" content="{{ $siteSettings['meta_description'] }}">
-            <meta property="og:title" content="{{ $siteSettings['meta_title'] }}">
-            <meta property="og:description" content="{{ $siteSettings['meta_description'] }}">
-            <meta property="og:type" content="website">
-            @if ($siteSettings['og_image_url'] !== '')
-                <meta property="og:image" content="{{ $siteSettings['og_image_url'] }}">
-            @endif
             @if ($siteSettings['google_analytics_id'] !== '')
                 <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($siteSettings['google_analytics_id']) }}"></script>
                 <script>

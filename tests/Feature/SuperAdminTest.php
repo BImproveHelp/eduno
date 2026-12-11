@@ -61,7 +61,7 @@ test('superadmin can search users of every status without exposing credentials o
     $user = User::factory()->unverified()->create([
         'name' => 'Jamie Davis',
         'email' => 'jamie@example.com',
-        'phone' => '+15551234567',
+        'phone' => '+15550009876',
         'status' => $status,
         'otp' => '123456',
     ]);

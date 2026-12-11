@@ -54,7 +54,7 @@
     "src": "_space-grotesk-variable-normal-BhU9QXUp.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-D6pOj01l.css",
+    "file": "assets/app-sgH4-KaB.css",
     "name": "app",
     "names": [
       "app.css"
@@ -75,7 +75,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BUhEo86L.js",
+    "file": "assets/app-D8VLK_il.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

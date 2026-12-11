@@ -1,28 +1,30 @@
 @php
-    $groups = config('navigation');
-    $activeGroup = match (true) {
-        request()->routeIs('employees.*', 'designations.*') => 'staff',
-        request()->routeIs('admissions.*') => 'students',
-        request()->routeIs('timetable.*') => 'timetable',
-        request()->routeIs('inventory.*') => 'inventory',
-        request()->routeIs('courses.create', 'academic-management.*', 'academic-content.subjects', 'academic-content.subject-mapping', 'academic-content.syllabi', 'academic-content.outcomes', 'academic-content.units', 'academic-content.lessons', 'academic-content.materials') => 'academics',
-        request()->routeIs('organisation.*', 'academic-sessions.*', 'departments.*', 'courses.index', 'classes.index', 'sections.index', 'academic-content.calendar', 'academic-content.holidays', 'academic-content.accreditations') => 'organisation',
-        default => 'dashboard',
-    };
-    $dashboardUrl = request()->routeIs('dashboard') ? '' : route('dashboard');
+    $groups = auth()->user()->navigationGroups();
+    $routeName = (string) request()->route()?->getName();
+    $activeGroup = request()->routeIs('organisation.*')
+        ? 'organisation'
+        : (collect(\App\Models\User::modulesForRoute($routeName))->first(fn ($module) => isset($groups[$module])) ?? 'dashboard');
+    if (! isset($groups[$activeGroup])) {
+        $activeGroup = 'dashboard';
+    }
 @endphp
 
 <nav aria-label="Menu groups" class="z-30 flex min-h-0 w-16 shrink-0 flex-col items-center border-r border-gray-300 bg-gray-100 py-3">
     <div class="flex min-h-0 w-full flex-1 flex-col items-center gap-2 overflow-y-auto">
         @foreach ($groups as $groupId => $group)
-            <button type="button" class="group-button shrink-0 {{ $groupId === $activeGroup ? 'is-active' : '' }}" data-nav-group="{{ $groupId }}" aria-label="{{ $group['label'] }}" aria-controls="nav-{{ $groupId }}" aria-pressed="{{ $groupId === $activeGroup ? 'true' : 'false' }}" title="{{ $group['label'] }}">
+            <button type="button" class="group-button shrink-0 {{ $groupId === $activeGroup ? 'is-active' : '' }}" data-nav-group="{{ $groupId }}" aria-label="{{ $group['label'] }}" aria-controls="nav-{{ $groupId }}" aria-pressed="{{ $groupId === $activeGroup ? 'true' : 'false' }}" data-tooltip="{{ $group['label'] }}">
                 <x-icon :name="$group['icon']" />
             </button>
         @endforeach
     </div>
     <div class="flex shrink-0 flex-col items-center gap-2 pt-4">
-        <a href="{{ $dashboardUrl }}#help" aria-label="Help" title="Help" class="group-button"><x-icon name="help" /></a>
-        <a href="{{ route('profile.edit') }}" aria-label="Your profile" title="Your profile" class="group-button text-sm">{{ auth()->user()->initials() }}</a>
+        <a href="{{ route('help') }}" aria-label="Help" data-tooltip="Help" @if (request()->routeIs('help')) aria-current="page" @endif class="group-button"><x-icon name="help" /></a>
+        <a href="{{ route('profile.edit') }}" aria-label="Your profile" data-tooltip="Your profile" class="group-button text-sm">{{ auth()->user()->initials() }}</a>
+    </div>
+    <div data-rail-tooltip role="tooltip" hidden
+        class="pointer-events-none fixed z-50 -translate-y-1/2 rounded bg-gray-900 px-2.5 py-1.5 text-sm font-medium whitespace-nowrap text-white shadow-lg transition-opacity duration-150 starting:opacity-0 motion-reduce:transition-none">
+                <span class="absolute top-1/2 -left-1 size-2 -translate-y-1/2 rotate-45 bg-gray-900" aria-hidden="true"></span>
+        <span data-rail-tooltip-label class="relative"></span>
     </div>
 </nav>
 
@@ -56,5 +58,6 @@
     <nav aria-label="Account shortcuts" class="mt-2 flex flex-col gap-1">
         <x-sidebar-link :item="['label' => 'Update profile', 'icon' => 'users', 'route' => 'profile.edit']" />
         <x-sidebar-link :item="['label' => 'Organisation information', 'icon' => 'settings', 'route' => 'organisation.edit']" />
+        <x-sidebar-link :item="['label' => 'Application settings', 'icon' => 'sliders', 'route' => 'settings.application']" />
     </nav>
 </aside>

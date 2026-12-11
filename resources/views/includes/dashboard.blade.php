@@ -35,7 +35,7 @@
                         <div id="quick-search-results" data-quick-search-results hidden class="absolute left-0 z-50 mt-1 max-h-80 w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded border border-gray-300 bg-white p-1 sm:right-0 sm:left-auto">
                             <p data-quick-search-status role="status" aria-live="polite" class="px-3 py-2 text-xs text-gray-500"></p>
                             <ul>
-                                @foreach (config('navigation') as $group)
+                                @foreach (auth()->user()->navigationGroups() as $group)
                                     @foreach ($group['items'] as $item)
                                         @foreach ($item['children'] ?? [$item] as $entry)
                                             @if (isset($entry['route']))
@@ -55,6 +55,18 @@
                                         <span class="block text-xs text-gray-500">Account</span>
                                     </a>
                                 </li>
+                                <li data-quick-search-item data-search-text="Application settings modules menu Account" hidden>
+                                    <a href="{{ route('settings.application') }}" class="block rounded px-3 py-2 text-sm hover:bg-gray-100 focus:bg-gray-100">
+                                        <span class="block font-medium">Application settings</span>
+                                        <span class="block text-xs text-gray-500">Account</span>
+                                    </a>
+                                </li>
+                                <li data-quick-search-item data-search-text="Help about modules updates commits" hidden>
+                                    <a href="{{ route('help') }}" class="block rounded px-3 py-2 text-sm hover:bg-gray-100 focus:bg-gray-100">
+                                        <span class="block font-medium">Help</span>
+                                        <span class="block text-xs text-gray-500">About Eduno and latest updates</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </div>
@@ -65,12 +77,14 @@
                         <summary class="max-w-28 cursor-pointer truncate list-none rounded px-2 py-2 text-sm hover:bg-gray-100 sm:max-w-56 [&::-webkit-details-marker]:hidden">
                             {{ auth()->user()->name }}
                         </summary>
-                        <div class="absolute right-0 z-40 mt-2 w-48 rounded border border-gray-300 bg-white p-1 shadow-lg">
-                            <a href="{{ route('profile.edit') }}" class="block rounded px-3 py-2 text-sm hover:bg-gray-100">Update profile</a>
-                            <a href="{{ route('organisation.edit') }}" class="block rounded px-3 py-2 text-sm hover:bg-gray-100">Organisation information</a>
+                        <div class="absolute right-0 z-40 mt-2 w-60 rounded border border-gray-300 bg-white p-1 shadow-lg">
+                            <a href="{{ route('profile.edit') }}" class="flex items-center gap-2.5 rounded px-3 py-2 text-sm hover:bg-gray-100"><x-icon name="user" size="size-4" class="text-gray-500" />Update profile</a>
+                            <a href="{{ route('organisation.edit') }}" class="flex items-center gap-2.5 rounded px-3 py-2 text-sm hover:bg-gray-100"><x-icon name="building" size="size-4" class="text-gray-500" />Organisation information</a>
+                            <a href="{{ route('settings.application') }}" class="flex items-center gap-2.5 rounded px-3 py-2 text-sm hover:bg-gray-100"><x-icon name="sliders" size="size-4" class="text-gray-500" />Application settings</a>
+                            <div class="my-1 border-t border-gray-200"></div>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <button type="submit" class="block w-full cursor-pointer rounded px-3 py-2 text-left text-sm text-gray-900 hover:bg-gray-100">Logout</button>
+                                <button type="submit" class="group flex w-full cursor-pointer items-center gap-2.5 rounded px-3 py-2 text-left text-sm text-gray-900 transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:bg-red-50 focus-visible:text-red-700"><x-icon name="logout" size="size-4" class="text-gray-500 group-hover:text-red-600" />Logout</button>
                             </form>
                         </div>
                     </details>
