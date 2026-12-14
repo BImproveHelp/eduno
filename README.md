@@ -1,13 +1,34 @@
+<div align="center">
+
 # Eduno
 
-Eduno is an education management application designed to bring an institution's
-administrative and academic information together in one place. It aims to make
-everyday work easier to navigate, from setting up an organisation and its
-academic structure to managing staff and courses.
+**Education management, in one place.**
 
-The project is under development. The dashboard includes illustrative figures,
-not live institutional statistics, and some navigation items are marked as
-coming soon.
+Bring your institution's organisation, academics, staff, and resources together
+in a single workspace.
+
+[![Visit Eduno](https://img.shields.io/badge/Visit-Eduno-0f172a?style=for-the-badge)](https://educoapp.org)
+[![Get started](https://img.shields.io/badge/Get-started-2563eb?style=for-the-badge)](#local-setup)
+[![Contribute](https://img.shields.io/badge/Contribute-on_GitHub-4f46e5?style=for-the-badge)](#contributing)
+
+[![Tests](https://github.com/BImproveHelp/eduno/actions/workflows/tests.yml/badge.svg)](https://github.com/BImproveHelp/eduno/actions/workflows/tests.yml)
+![PHP](https://img.shields.io/badge/PHP-8.3%2B-777bb4?logo=php&logoColor=white)
+![Laravel](https://img.shields.io/badge/Laravel-13-ff2d20?logo=laravel&logoColor=white)
+![Livewire](https://img.shields.io/badge/Livewire-4-fb70a9?logo=livewire&logoColor=white)
+
+[Features](#what-works-today) · [Technology](#technology) ·
+[Local setup](#local-setup) · [Quality checks](#quality-checks) ·
+[Contributing](#contributing)
+
+![Eduno landing page showing the introduction and management area explorer](docs/images/eduno-homepage.png)
+
+<sub>Eduno's public landing page and management structure explorer.</sub>
+
+</div>
+
+> [!NOTE]
+> Eduno is under development. Dashboard figures are illustrative, not live
+> institutional statistics, and some navigation items are marked as coming soon.
 
 ## What works today
 
@@ -238,3 +259,15 @@ in-memory SQLite database, so the PHP SQLite extension must be enabled.
 
 For the UI conventions and more detail about implemented workflows, see the
 [design guide](design.md).
+
+## Contributing
+
+Contributions, bug reports, and ideas are welcome. To get started:
+
+1. Browse the [issue tracker](https://github.com/BImproveHelp/eduno/issues) or
+   open an issue to discuss a change.
+2. Fork the repository, follow the [local setup](#local-setup), and create a
+   branch for your work.
+3. Run the relevant [quality checks](#quality-checks), then open a
+   [pull request](https://github.com/BImproveHelp/eduno/pulls) describing your
+   changes.
